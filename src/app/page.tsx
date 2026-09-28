@@ -5,6 +5,8 @@ import { DualDeliveryModel } from "@/components/DualDeliveryModel";
 import { DigitalProducts } from "@/components/DigitalProducts";
 import { TailoredSoftware } from "@/components/TailoredSoftware";
 import { HowWeWork } from "@/components/HowWeWork";
+import { FinalCTA } from "@/components/FinalCTA";
+import { Footer } from "@/components/Footer";
 
 export default function Home() {
   return (
@@ -15,6 +17,8 @@ export default function Home() {
       <DigitalProducts />
       <TailoredSoftware />
       <HowWeWork />
+      <FinalCTA />
+      <Footer />
     </main>
   );
 }
