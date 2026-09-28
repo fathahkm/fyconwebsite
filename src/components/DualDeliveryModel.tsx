@@ -30,7 +30,7 @@ export const DualDeliveryModel: React.FC = () => {
           <div className="group relative bg-[#FFFDF9] rounded-3xl p-8 sm:p-10 border border-emerald-950/10 shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col justify-between overflow-hidden min-h-[380px]">
             
             {/* Top Tag */}
-            <div className="relative z-10 max-w-xs sm:max-w-sm">
+            <div className="relative z-10 max-w-xs sm:max-w-[260px]">
               <span className="text-xs font-semibold tracking-wider text-slate-400 uppercase">
                 01 / PRODUCTS
               </span>
@@ -42,8 +42,8 @@ export const DualDeliveryModel: React.FC = () => {
                 Digital Products
               </h3>
 
-              <p className="text-slate-600 text-sm sm:text-base max-w-sm mb-6 leading-relaxed">
-                Ready-to-use software built for specific business needs.
+              <p className="text-slate-600 text-sm sm:text-base mb-6 leading-relaxed">
+                Ready-to-use software built for<br className="hidden sm:inline" /> specific business needs.
               </p>
 
               {/* Checkpoints */}
@@ -82,8 +82,8 @@ export const DualDeliveryModel: React.FC = () => {
 
             {/* Visual Right / Background Image (Full Vertical Height) */}
             <div className="absolute top-0 right-0 bottom-0 w-full lg:w-1/2 h-full pointer-events-none overflow-hidden rounded-r-3xl hidden sm:block">
-              {/* Soft Gradient Overlay for text readability */}
-              <div className="absolute inset-0 bg-gradient-to-r from-[#FFFDF9] via-[#FFFDF9]/50 to-transparent z-10" />
+              {/* Reduced Gradient Overlay for clearer image visibility */}
+              <div className="absolute inset-0 bg-gradient-to-r from-[#FFFDF9] via-[#FFFDF9]/20 to-transparent z-10" />
               <Image
                 src="/digital-products-mockup.png"
                 alt="Digital Products Washify Mobile App"
@@ -98,7 +98,7 @@ export const DualDeliveryModel: React.FC = () => {
           <div className="group relative bg-[#FFFDF9] rounded-3xl p-8 sm:p-10 border border-emerald-950/10 shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col justify-between overflow-hidden min-h-[380px]">
             
             {/* Top Tag */}
-            <div className="relative z-10 max-w-xs sm:max-w-sm">
+            <div className="relative z-10 max-w-xs sm:max-w-[260px]">
               <span className="text-xs font-semibold tracking-wider text-slate-400 uppercase">
                 02 / CUSTOM SOLUTIONS
               </span>
@@ -110,8 +110,8 @@ export const DualDeliveryModel: React.FC = () => {
                 Custom Solutions
               </h3>
 
-              <p className="text-slate-600 text-sm sm:text-base max-w-sm mb-6 leading-relaxed">
-                Software built specifically around your requirements.
+              <p className="text-slate-600 text-sm sm:text-base mb-6 leading-relaxed">
+                Software built specifically around<br className="hidden sm:inline" /> your requirements.
               </p>
 
               {/* Checkpoints */}
@@ -150,8 +150,8 @@ export const DualDeliveryModel: React.FC = () => {
 
             {/* Visual Right / Background Image (Full Vertical Height) */}
             <div className="absolute top-0 right-0 bottom-0 w-full lg:w-1/2 h-full pointer-events-none overflow-hidden rounded-r-3xl hidden sm:block">
-              {/* Soft Gradient Overlay for text readability */}
-              <div className="absolute inset-0 bg-gradient-to-r from-[#FFFDF9] via-[#FFFDF9]/50 to-transparent z-10" />
+              {/* Reduced Gradient Overlay for clearer image visibility */}
+              <div className="absolute inset-0 bg-gradient-to-r from-[#FFFDF9] via-[#FFFDF9]/20 to-transparent z-10" />
               <Image
                 src="/custom-solutions-mockup.png"
                 alt="Custom Solutions Architecture"
