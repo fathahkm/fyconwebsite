@@ -1,0 +1,49 @@
+@import url('https://fonts.googleapis.com/css2?family=Acme&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --font-jarkanda: 'Playfair Display', serif;
+  --font-inter: 'Inter', sans-serif;
+  --font-acme: 'Acme', sans-serif;
+}
+
+body {
+  background-color: #FAF9F5;
+  color: #0F172A;
+  font-family: var(--font-inter);
+  overflow-x: hidden;
+}
+
+/* Smooth micro-interactions and transitions */
+.transition-tactile {
+  transition: all 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hover-tactile:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 12px 28px -6px rgba(6, 78, 59, 0.12);
+}
+
+/* Custom 3D Dashboard Perspective Transform */
+.perspective-container {
+  perspective: 1200px;
+}
+
+.hero-dashboard-3d {
+  transform: rotateY(-12deg) rotateX(6deg) rotateZ(1.5deg) translateZ(0);
+  transition: transform 0.6s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.hero-dashboard-3d:hover {
+  transform: rotateY(-6deg) rotateX(3deg) rotateZ(0.5deg) translateZ(10px);
+}
+
+/* Glass & Soft Shadows */
+.glass-panel {
+  background: rgba(255, 255, 255, 0.92);
+  backdrop-filter: blur(12px);
+  border: 1px solid rgba(6, 78, 59, 0.08);
+}
