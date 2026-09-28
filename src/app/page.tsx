@@ -4,6 +4,7 @@ import { Hero } from "@/components/Hero";
 import { DualDeliveryModel } from "@/components/DualDeliveryModel";
 import { DigitalProducts } from "@/components/DigitalProducts";
 import { TailoredSoftware } from "@/components/TailoredSoftware";
+import { HowWeWork } from "@/components/HowWeWork";
 
 export default function Home() {
   return (
@@ -13,6 +14,7 @@ export default function Home() {
       <DualDeliveryModel />
       <DigitalProducts />
       <TailoredSoftware />
+      <HowWeWork />
     </main>
   );
 }
