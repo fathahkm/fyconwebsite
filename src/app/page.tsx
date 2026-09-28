@@ -2,6 +2,7 @@ import React from "react";
 import { Navbar } from "@/components/Navbar";
 import { Hero } from "@/components/Hero";
 import { DualDeliveryModel } from "@/components/DualDeliveryModel";
+import { DigitalProducts } from "@/components/DigitalProducts";
 
 export default function Home() {
   return (
@@ -9,6 +10,7 @@ export default function Home() {
       <Navbar />
       <Hero />
       <DualDeliveryModel />
+      <DigitalProducts />
     </main>
   );
 }
