@@ -1,10 +1,30 @@
 "use client";
 
-import React from "react";
+import React, { useState } from "react";
 import Image from "next/image";
-import { ArrowRight, Youtube, Github, Linkedin, Instagram } from "lucide-react";
+import { ArrowRight, Facebook, Instagram, MessageCircle, Mail, CheckCircle2, Loader2 } from "lucide-react";
 
 export const Footer: React.FC = () => {
+  const [email, setEmail] = useState("");
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSuccess, setIsSuccess] = useState(false);
+
+  const handleSubscribe = (e: React.FormEvent) => {
+    e.preventDefault();
+    if (!email) return;
+    
+    setIsSubmitting(true);
+    // Mock API call
+    setTimeout(() => {
+      setIsSubmitting(false);
+      setIsSuccess(true);
+      setEmail("");
+      
+      // Reset success message after 3 seconds
+      setTimeout(() => setIsSuccess(false), 3000);
+    }, 1000);
+  };
+
   return (
     <footer className="bg-[#022C22] text-slate-300 pt-20 pb-10 relative overflow-hidden">
       
@@ -50,30 +70,34 @@ export const Footer: React.FC = () => {
             {/* Social Icons */}
             <div className="flex items-center gap-3 pt-2">
               <a
-                href="#"
+                href="mailto:hellofycon@gmail.com"
                 className="w-9 h-9 rounded-full bg-emerald-900/40 hover:bg-emerald-800 text-slate-300 hover:text-white flex items-center justify-center transition-colors border border-emerald-800/40"
-                aria-label="YouTube"
+                aria-label="Email"
               >
-                <Youtube className="w-4 h-4" />
+                <Mail className="w-4 h-4" />
               </a>
               <a
-                href="https://github.com/fathahkm/fyconwebsite"
+                href="https://wa.me/917306164334"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full bg-emerald-900/40 hover:bg-emerald-800 text-slate-300 hover:text-white flex items-center justify-center transition-colors border border-emerald-800/40"
-                aria-label="GitHub"
+                aria-label="WhatsApp"
               >
-                <Github className="w-4 h-4" />
+                <MessageCircle className="w-4 h-4" />
               </a>
               <a
                 href="#"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full bg-emerald-900/40 hover:bg-emerald-800 text-slate-300 hover:text-white flex items-center justify-center transition-colors border border-emerald-800/40"
-                aria-label="LinkedIn"
+                aria-label="Facebook"
               >
-                <Linkedin className="w-4 h-4" />
+                <Facebook className="w-4 h-4" />
               </a>
               <a
                 href="#"
+                target="_blank"
+                rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full bg-emerald-900/40 hover:bg-emerald-800 text-slate-300 hover:text-white flex items-center justify-center transition-colors border border-emerald-800/40"
                 aria-label="Instagram"
               >
@@ -91,11 +115,6 @@ export const Footer: React.FC = () => {
                 PRODUCTS
               </h4>
               <ul className="space-y-2 text-xs sm:text-sm text-slate-400">
-                <li>
-                  <a href="#products" className="hover:text-white transition-colors">
-                    Digital Products
-                  </a>
-                </li>
                 <li>
                   <a href="#washify" className="hover:text-white transition-colors">
                     Washify
@@ -126,20 +145,21 @@ export const Footer: React.FC = () => {
               </h4>
               <ul className="space-y-2 text-xs sm:text-sm text-slate-400">
                 <li>
-                  <a href="#about" className="hover:text-white transition-colors">
-                    About
+                  <a href="#custom-solutions" className="hover:text-white transition-colors">
+                    Services
                   </a>
                 </li>
                 <li>
-                  <a href="#custom-solutions" className="hover:text-white transition-colors">
-                    Custom Solutions
+                  <a href="#products" className="hover:text-white transition-colors">
+                    Digital Products
                   </a>
                 </li>
                 <li>
                   <a href="#work" className="hover:text-white transition-colors">
-                    Work
+                    Custom Solutions
                   </a>
                 </li>
+                
                 <li>
                   <a href="#about" className="hover:text-white transition-colors">
                     How We Work
@@ -181,20 +201,40 @@ export const Footer: React.FC = () => {
               Get the latest insights, product updates and tech articles.
             </p>
 
-            <form onSubmit={(e) => e.preventDefault()} className="relative">
+            <form onSubmit={handleSubscribe} className="relative">
               <input
                 type="email"
+                value={email}
+                onChange={(e) => setEmail(e.target.value)}
                 placeholder="Enter your email address"
-                className="w-full bg-emerald-950/80 border border-emerald-800/60 rounded-full px-4 py-2.5 pr-11 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition-colors"
+                disabled={isSubmitting || isSuccess}
+                required
+                className="w-full bg-emerald-950/80 border border-emerald-800/60 rounded-full px-4 py-2.5 pr-11 text-xs text-white placeholder-slate-500 focus:outline-none focus:border-emerald-500 transition-colors disabled:opacity-50"
               />
               <button
                 type="submit"
-                className="absolute right-1 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full bg-emerald-700 hover:bg-emerald-600 text-white flex items-center justify-center transition-colors shadow-sm"
+                disabled={isSubmitting || isSuccess}
+                className={`absolute right-1 top-1/2 -translate-y-1/2 w-8 h-8 rounded-full text-white flex items-center justify-center transition-all shadow-sm ${
+                  isSuccess ? "bg-emerald-500" : "bg-emerald-700 hover:bg-emerald-600 disabled:opacity-80"
+                }`}
                 aria-label="Subscribe"
               >
-                <ArrowRight className="w-4 h-4" />
+                {isSubmitting ? (
+                  <Loader2 className="w-4 h-4 animate-spin" />
+                ) : isSuccess ? (
+                  <CheckCircle2 className="w-4 h-4" />
+                ) : (
+                  <ArrowRight className="w-4 h-4" />
+                )}
               </button>
             </form>
+            
+            {/* Success Message Popup */}
+            {isSuccess && (
+              <p className="text-xs text-emerald-400 mt-2 animate-in fade-in slide-in-from-bottom-1">
+                Thanks for subscribing!
+              </p>
+            )}
           </div>
 
         </div>
@@ -210,12 +250,12 @@ export const Footer: React.FC = () => {
             <a href="#" className="hover:text-slate-300 transition-colors">
               Terms of Service
             </a>
-            <a href="#" className="hover:text-slate-300 transition-colors">
+            {/* <a href="#" className="hover:text-slate-300 transition-colors">
               Cookies
             </a>
             <a href="#" className="hover:text-slate-300 transition-colors">
               Sitemap
-            </a>
+            </a> */}
           </div>
         </div>
 
