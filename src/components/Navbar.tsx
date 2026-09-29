@@ -40,22 +40,22 @@ export const Navbar: React.FC = () => {
             Products
           </Link>
           <Link
-            href="/#custom-solutions"
+            href="/#work"
             className="text-sm font-medium text-slate-700 hover:text-emerald-900 transition-colors"
           >
             Custom Solutions
           </Link>
           <Link
-            href="/#work"
+            href="/#about"
             className="text-sm font-medium text-slate-700 hover:text-emerald-900 transition-colors"
           >
             Work
           </Link>
           <Link
-            href="/#about"
+            href="/#contact"
             className="text-sm font-medium text-slate-700 hover:text-emerald-900 transition-colors"
           >
-            About
+            Contact
           </Link>
         </nav>
 
@@ -91,25 +91,25 @@ export const Navbar: React.FC = () => {
             Products
           </Link>
           <Link
-            href="/#custom-solutions"
+            href="/#work"
             onClick={() => setMobileMenuOpen(false)}
             className="block text-base font-medium text-slate-800 hover:text-emerald-900 py-1"
           >
             Custom Solutions
           </Link>
           <Link
-            href="/#work"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block text-base font-medium text-slate-800 hover:text-emerald-900 py-1"
-          >
-            Work
-          </Link>
-          <Link
             href="/#about"
             onClick={() => setMobileMenuOpen(false)}
             className="block text-base font-medium text-slate-800 hover:text-emerald-900 py-1"
           >
-            About
+            work
+          </Link>
+          <Link
+            href="/#contact"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block text-base font-medium text-slate-800 hover:text-emerald-900 py-1"
+          >
+            Contact
           </Link>
           <div className="pt-2">
             <Link
