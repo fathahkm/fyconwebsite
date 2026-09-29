@@ -1,7 +1,7 @@
 "use client";
 
 import React, { useState, useRef, useEffect } from "react";
-import { ArrowRight, Search, Bell, Plus, TrendingUp, Car, Sparkles, CheckCircle2, Clock, ChevronDown, Check } from "lucide-react";
+import { ArrowRight, Search, Bell, Plus, TrendingUp, Car, Sparkles, CheckCircle2, ChevronDown, Check } from "lucide-react";
 
 const SERVICE_OPTIONS = [
   { label: "Foam Wash", price: "₹450", tag: "Popular" },
@@ -36,12 +36,158 @@ export const Hero: React.FC = () => {
   };
 
   return (
-    <section className="relative pt-32 pb-20 md:pt-40 md:pb-28 overflow-hidden bg-gradient-to-b from-[#FAF9F5] via-[#FAF6F0] to-[#FAF9F5]">
+    <section className="relative pt-24 pb-16 md:pt-36 md:pb-24 lg:pt-40 lg:pb-28 overflow-hidden bg-gradient-to-b from-[#FAF9F5] via-[#FAF6F0] to-[#FAF9F5]">
       {/* Background Soft Glow Lighting */}
-      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[1000px] h-[500px] bg-gradient-to-tr from-emerald-100/40 via-amber-50/60 to-emerald-200/20 rounded-full blur-3xl pointer-events-none -z-10" />
+      <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-[600px] lg:w-[1000px] h-[350px] lg:h-[500px] bg-gradient-to-tr from-emerald-100/40 via-amber-50/60 to-emerald-200/20 rounded-full blur-3xl pointer-events-none -z-10" />
 
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-8 items-center">
+      <div className="max-w-7xl mx-auto px-5 sm:px-8">
+        
+        {/* ==================================================================== */}
+        {/* MOBILE & TABLET LAYOUT (< lg screens)                                */}
+        {/* ==================================================================== */}
+        <div className="block lg:hidden max-w-xl mx-auto space-y-6 sm:space-y-8 text-center pt-2">
+          
+          {/* Badge */}
+          <div className="inline-flex items-center gap-2 bg-emerald-950/5 border border-emerald-950/10 px-3.5 py-1.5 rounded-full text-xs font-semibold tracking-wide text-emerald-950">
+            <span className="w-2 h-2 rounded-full bg-emerald-700 animate-pulse" />
+            <span>Independent Software Brand</span>
+          </div>
+
+          {/* Headline */}
+          <h1
+            className="text-3xl sm:text-4xl font-bold tracking-tight text-slate-900 leading-[1.18]"
+            style={{ fontFamily: "var(--font-jarkanda), Playfair Display, Georgia, serif" }}
+          >
+            Software built around <br />
+            <span className="text-emerald-900">the way you work.</span>
+          </h1>
+
+          {/* Supporting Description */}
+          <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-md mx-auto">
+            From ready-to-use digital products to custom software, Fycon builds practical solutions around your requirements.
+          </p>
+
+          {/* Side-by-Side CTA Buttons */}
+          <div className="grid grid-cols-2 gap-3 w-full max-w-sm mx-auto pt-1">
+            <a
+              href="#products"
+              className="bg-[#064E3B] hover:bg-[#065F46] text-white font-medium text-xs sm:text-sm py-3 px-3 rounded-full shadow-sm text-center transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center truncate"
+            >
+              Digital Products
+            </a>
+
+            <a
+              href="#custom-solutions"
+              className="bg-white border border-emerald-950/15 text-[#0F172A] hover:bg-slate-50 font-medium text-xs sm:text-sm py-3 px-3 rounded-full shadow-sm text-center transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center truncate"
+            >
+              Custom Solutions
+            </a>
+          </div>
+
+          {/* Landscape / Horizontal Tablet-like Washify Dashboard Visual */}
+          <div className="pt-4 sm:pt-6">
+            <div className="bg-slate-900 rounded-2xl p-1.5 sm:p-2 shadow-xl border border-slate-800/60 mx-auto text-left">
+              
+              {/* Dashboard Inner Shell */}
+              <div className="bg-white rounded-xl overflow-hidden text-slate-800 text-[10px] sm:text-xs shadow-inner">
+                
+                {/* Header Bar */}
+                <div className="flex items-center justify-between px-3 py-2 border-b border-slate-100 bg-slate-50/70">
+                  <div className="flex items-center gap-1.5">
+                    <div className="w-4 h-4 rounded bg-emerald-900 flex items-center justify-center text-white text-[9px] font-bold">
+                      W
+                    </div>
+                    <span className="font-bold text-slate-900 text-xs tracking-tight">Washify</span>
+                  </div>
+
+                  <div className="flex items-center gap-2">
+                    <div className="bg-emerald-50 text-emerald-900 border border-emerald-900/10 rounded-full px-2 py-0.5 text-[9px] font-semibold flex items-center gap-1">
+                      <span className="w-1.5 h-1.5 rounded-full bg-emerald-600 animate-pulse" />
+                      Live Business
+                    </div>
+                    <div className="w-5 h-5 rounded-full bg-emerald-900 text-white font-semibold flex items-center justify-center text-[9px]">
+                      W
+                    </div>
+                  </div>
+                </div>
+
+                {/* Main Compact Content Area */}
+                <div className="p-3 space-y-2.5 bg-slate-50/40">
+                  
+                  {/* Top 3 Stat Cards */}
+                  <div className="grid grid-cols-3 gap-2">
+                    <div className="bg-white p-2 rounded-lg border border-slate-100 shadow-2xs">
+                      <div className="text-[9px] text-slate-400 font-medium truncate">Total Revenue</div>
+                      <div className="font-bold text-slate-900 text-xs sm:text-sm mt-0.5">₹ 12,480</div>
+                      <div className="text-[8px] text-emerald-600 font-semibold">▲ 12%</div>
+                    </div>
+
+                    <div className="bg-white p-2 rounded-lg border border-slate-100 shadow-2xs">
+                      <div className="text-[9px] text-slate-400 font-medium truncate">Served Today</div>
+                      <div className="font-bold text-slate-900 text-xs sm:text-sm mt-0.5">28</div>
+                      <div className="text-[8px] text-emerald-600 font-semibold">▲ 8%</div>
+                    </div>
+
+                    <div className="bg-white p-2 rounded-lg border border-slate-100 shadow-2xs">
+                      <div className="text-[9px] text-slate-400 font-medium truncate">In Queue</div>
+                      <div className="font-bold text-slate-900 text-xs sm:text-sm mt-0.5">6</div>
+                      <div className="text-[8px] text-slate-400 font-semibold">Active</div>
+                    </div>
+                  </div>
+
+                  {/* Live Vehicle Queue Table */}
+                  <div className="bg-white p-2.5 rounded-lg border border-slate-100 shadow-2xs space-y-1.5">
+                    <div className="flex items-center justify-between">
+                      <span className="font-bold text-slate-800 text-[10px]">Live Vehicle Queue</span>
+                      <span className="text-[8px] text-emerald-800 font-semibold">Active Bays</span>
+                    </div>
+
+                    <div className="overflow-hidden">
+                      <table className="w-full text-left text-[9px]">
+                        <thead>
+                          <tr className="border-b border-slate-100 text-slate-400">
+                            <th className="pb-1 font-medium">Vehicle</th>
+                            <th className="pb-1 font-medium">Service</th>
+                            <th className="pb-1 font-medium text-right">Status</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-50">
+                          <tr>
+                            <td className="py-1 font-semibold text-slate-800">KL-11-CE-5560</td>
+                            <td className="py-1 text-slate-500">Foam Wash</td>
+                            <td className="py-1 text-right">
+                              <span className="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold text-[8px]">
+                                Bay 2 Active
+                              </span>
+                            </td>
+                          </tr>
+                          <tr>
+                            <td className="py-1 font-semibold text-slate-800">KL-07-BZ-1090</td>
+                            <td className="py-1 text-slate-500">Interior Clean</td>
+                            <td className="py-1 text-right">
+                              <span className="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold text-[8px]">
+                                Ready
+                              </span>
+                            </td>
+                          </tr>
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                </div>
+
+              </div>
+
+            </div>
+          </div>
+
+        </div>
+
+        {/* ==================================================================== */}
+        {/* DESKTOP LAYOUT (lg screens) - LOCKED UNTOUCHED APPROVED DESIGN       */}
+        {/* ==================================================================== */}
+        <div className="hidden lg:grid lg:grid-cols-12 gap-8 items-center">
           
           {/* LEFT COLUMN: Editorial Copy & CTAs */}
           <div className="lg:col-span-5 space-y-8 text-left z-10">
@@ -54,20 +200,20 @@ export const Hero: React.FC = () => {
 
             {/* Locked Headline */}
             <h1
-              className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.12]"
+              className="text-6xl font-bold tracking-tight text-slate-900 leading-[1.12]"
               style={{ fontFamily: "var(--font-jarkanda), Playfair Display, Georgia, serif" }}
             >
-              Software built around <br className="hidden sm:inline" />
+              Software built around <br />
               <span className="text-emerald-900">the way you work.</span>
             </h1>
 
             {/* Supporting Copy */}
-            <p className="text-base sm:text-lg text-slate-600 max-w-lg leading-relaxed">
+            <p className="text-lg text-slate-600 max-w-lg leading-relaxed">
               From ready-to-use digital products to custom software, Fycon builds practical solutions around your requirements.
             </p>
 
             {/* CTAs */}
-            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-4 pt-2">
+            <div className="flex flex-row items-center gap-4 pt-2">
               <a
                 href="#products"
                 className="inline-flex items-center justify-center gap-2.5 bg-emerald-900 hover:bg-emerald-800 text-white font-medium text-base px-6 py-3.5 rounded-full shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap"
@@ -106,7 +252,7 @@ export const Hero: React.FC = () => {
                     </div>
 
                     <div className="flex items-center gap-3">
-                      <div className="relative hidden sm:flex items-center bg-white border border-slate-200 rounded-lg px-2.5 py-1 text-slate-400 w-44">
+                      <div className="relative flex items-center bg-white border border-slate-200 rounded-lg px-2.5 py-1 text-slate-400 w-44">
                         <Search className="w-3.5 h-3.5 mr-1.5 text-slate-400" />
                         <span className="text-[11px]">Search vehicles, clients...</span>
                       </div>
@@ -124,7 +270,7 @@ export const Hero: React.FC = () => {
                   <div className="flex min-h-[340px]">
                     
                     {/* Left Sidebar */}
-                    <div className="w-28 sm:w-36 bg-slate-50/80 border-r border-slate-100 p-2 space-y-1 hidden sm:block">
+                    <div className="w-36 bg-slate-50/80 border-r border-slate-100 p-2 space-y-1">
                       {["Dashboard", "Billing", "Vehicles", "Customers", "Services", "Expenses", "Reports", "Settings"].map(
                         (item) => (
                           <button
@@ -146,7 +292,7 @@ export const Hero: React.FC = () => {
                     <div className="flex-1 p-4 space-y-4 bg-slate-50/30">
                       
                       {/* Metric Stat Pills */}
-                      <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5">
+                      <div className="grid grid-cols-4 gap-2.5">
                         <div className="bg-white p-2.5 rounded-lg border border-slate-100 shadow-xs">
                           <span className="text-[10px] text-slate-400 font-medium">Total Revenue</span>
                           <div className="flex items-baseline justify-between mt-1">
@@ -181,10 +327,10 @@ export const Hero: React.FC = () => {
                       </div>
 
                       {/* Split Data View */}
-                      <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
+                      <div className="grid grid-cols-3 gap-3">
                         
                         {/* Live Vehicle Queue Table */}
-                        <div className="md:col-span-2 bg-white p-3 rounded-lg border border-slate-100 shadow-xs space-y-2">
+                        <div className="col-span-2 bg-white p-3 rounded-lg border border-slate-100 shadow-xs space-y-2">
                           <div className="flex items-center justify-between">
                             <span className="font-bold text-slate-800 text-[11px]">Live Vehicle Queue</span>
                             <span className="text-[10px] text-emerald-800 font-semibold cursor-pointer hover:underline">
@@ -267,7 +413,7 @@ export const Hero: React.FC = () => {
               </div>
 
               {/* FOREGROUND FLOATING CARD 1: Interactive New Job Ticket Form (Bottom Left) */}
-              <div className="absolute -bottom-6 left-2 sm:left-6 lg:left-10 z-20 w-64 sm:w-72 bg-white/95 backdrop-blur-md p-4 rounded-xl shadow-2xl border border-emerald-950/10 transition-transform duration-300 hover:scale-[1.02]">
+              <div className="absolute -bottom-6 left-10 z-20 w-72 bg-white/95 backdrop-blur-md p-4 rounded-xl shadow-2xl border border-emerald-950/10 transition-transform duration-300 hover:scale-[1.02]">
                 <div className="flex items-center justify-between pb-2 mb-3 border-b border-slate-100">
                   <span className="font-bold text-slate-900 text-xs flex items-center gap-1.5">
                     <Car className="w-3.5 h-3.5 text-emerald-800" />
@@ -371,13 +517,13 @@ export const Hero: React.FC = () => {
               </div>
 
               {/* FOREGROUND FLOATING CARD 2: Analytics Summary Card (Bottom Right) */}
-              <div className="absolute -bottom-4 -right-2 sm:-right-6 z-20 bg-white/95 backdrop-blur-md px-4 py-3 rounded-xl shadow-xl border border-emerald-950/10 flex items-center gap-3 transition-transform duration-300 hover:scale-[1.02]">
+              <div className="absolute -bottom-4 -right-6 z-20 bg-white/95 backdrop-blur-md px-4 py-3 rounded-xl shadow-xl border border-emerald-950/10 flex items-center gap-3 transition-transform duration-300 hover:scale-[1.02]">
                 <div className="w-9 h-9 rounded-lg bg-emerald-50 text-emerald-900 flex items-center justify-center">
                   <TrendingUp className="w-5 h-5" />
                 </div>
                 <div>
                   <div className="flex items-center gap-2">
-                    <span className="font-bold text-slate-900 text-sm sm:text-base">42</span>
+                    <span className="font-bold text-slate-900 text-base">42</span>
                     <span className="text-[10px] text-emerald-600 font-semibold bg-emerald-50 px-1.5 py-0.5 rounded">
                       ▲ 8%
                     </span>
@@ -390,6 +536,7 @@ export const Hero: React.FC = () => {
           </div>
 
         </div>
+
       </div>
     </section>
   );
