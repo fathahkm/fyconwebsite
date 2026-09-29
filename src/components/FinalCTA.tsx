@@ -36,36 +36,41 @@ export const FinalCTA: React.FC = () => {
               </p>
 
               {/* Action Buttons */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              <div className="flex flex-col sm:flex-row items-start sm:items-center gap-3 pt-2">
                 
-                {/* WhatsApp Direct */}
-                <a
-                  href="https://wa.me/917306164334"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2.5 bg-emerald-900 hover:bg-emerald-800 text-white font-medium text-xs sm:text-sm px-5 py-3 rounded-full shadow-md hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap"
-                >
-                  <MessageCircle className="w-4 h-4 fill-current text-white" />
-                  <span>WhatsApp Us</span>
-                </a>
+                {/* Row 1 on Mobile (WhatsApp & Schedule Call) */}
+                <div className="flex items-center gap-3">
+                  {/* WhatsApp Direct */}
+                  <a
+                    href="https://wa.me/917306164334"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-2.5 bg-emerald-900 hover:bg-emerald-800 text-white font-medium text-xs sm:text-sm px-5 py-3 rounded-full shadow-md hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap"
+                  >
+                    <MessageCircle className="w-4 h-4 fill-current text-white" />
+                    <span>WhatsApp Us</span>
+                  </a>
 
-                {/* Email Direct */}
-                <a
-                  href="mailto:hellofycon@gmail.com"
-                  className="inline-flex items-center gap-2.5 bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-medium text-xs sm:text-sm px-5 py-3 rounded-full shadow-xs hover:shadow-sm transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap"
-                >
-                  <Mail className="w-4 h-4 text-emerald-800" />
-                  <span>hellofycon@gmail.com</span>
-                </a>
+                  {/* Schedule Call */}
+                  <a
+                    href="tel:7306164334"
+                    className="inline-flex items-center gap-2 bg-transparent hover:bg-emerald-950/5 text-slate-700 font-medium text-xs sm:text-sm px-4 py-3 rounded-full transition-all duration-200 whitespace-nowrap"
+                  >
+                    <Phone className="w-4 h-4 text-emerald-800" />
+                    <span>Schedule Call</span>
+                  </a>
+                </div>
 
-                {/* Schedule Call */}
-                <a
-                  href="tel:7306164334"
-                  className="inline-flex items-center gap-2 bg-transparent hover:bg-emerald-950/5 text-slate-700 font-medium text-xs sm:text-sm px-4 py-3 rounded-full transition-all duration-200 whitespace-nowrap"
-                >
-                  <Phone className="w-4 h-4 text-emerald-800" />
-                  <span>Schedule Call</span>
-                </a>
+                {/* Email Direct (Row 2 on Mobile) */}
+                <div className="w-full sm:w-auto flex justify-center sm:justify-start">
+                  <a
+                    href="mailto:hellofycon@gmail.com"
+                    className="inline-flex items-center gap-2.5 bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-medium text-xs sm:text-sm px-5 py-3 rounded-full shadow-xs hover:shadow-sm transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap"
+                  >
+                    <Mail className="w-4 h-4 text-emerald-800" />
+                    <span>hellofycon@gmail.com</span>
+                  </a>
+                </div>
 
               </div>
 
@@ -78,7 +83,7 @@ export const FinalCTA: React.FC = () => {
             </div>
 
             {/* RIGHT COLUMN: 3D Communication Glass Nodes Graphic */}
-            <div className="lg:col-span-5 relative flex items-center justify-center">
+            <div className="hidden md:flex lg:col-span-5 relative items-center justify-center">
               <div className="relative w-64 h-64 sm:w-80 sm:h-80 flex items-center justify-center">
                 
                 {/* Orbital Dotted Rings */}
