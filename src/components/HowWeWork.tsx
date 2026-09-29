@@ -124,7 +124,7 @@ const STEPS: ProcessStep[] = [
 
 export const HowWeWork: React.FC = () => {
   return (
-    <section id="about" className="py-20 md:py-28 bg-[#FAF9F5] border-t border-emerald-950/5 relative overflow-hidden">
+    <section id="about" className="py-20 md:py-28 bg-[#FAF9F5] border-t border-emerald-950/5 relative">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         
         {/* Section Header */}
@@ -140,8 +140,8 @@ export const HowWeWork: React.FC = () => {
           </h2>
         </div>
 
-        {/* Exactly 6 Pinned Cards in 2 Rows of 3 with Connectors */}
-        <div className="relative">
+        {/* DESKTOP VIEW: Exactly 6 Pinned Cards in 2 Rows of 3 with Connectors */}
+        <div className="hidden md:block relative">
           
           {/* TOP ROW: 01, 02, 03 */}
           <div className="grid grid-cols-1 md:grid-cols-3 gap-8 mb-12 relative">
@@ -150,7 +150,7 @@ export const HowWeWork: React.FC = () => {
             <StepCard step={STEPS[0]} />
             
             {/* Arrow Pill 1 -> 2 */}
-            <div className="hidden md:flex absolute top-1/2 left-[31%] -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white border border-rose-200 shadow-sm items-center justify-center text-rose-600">
+            <div className="absolute top-1/2 left-[31%] -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white border border-rose-200 shadow-sm flex items-center justify-center text-rose-600">
               <ArrowRight className="w-4 h-4" />
             </div>
 
@@ -158,7 +158,7 @@ export const HowWeWork: React.FC = () => {
             <StepCard step={STEPS[1]} />
 
             {/* Arrow Pill 2 -> 3 */}
-            <div className="hidden md:flex absolute top-1/2 left-[64%] -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white border border-amber-200 shadow-sm items-center justify-center text-amber-600">
+            <div className="absolute top-1/2 left-[64%] -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white border border-amber-200 shadow-sm flex items-center justify-center text-amber-600">
               <ArrowRight className="w-4 h-4" />
             </div>
 
@@ -168,7 +168,7 @@ export const HowWeWork: React.FC = () => {
           </div>
 
           {/* S-CURVE VERTICAL CONNECTOR (Step 03 -> Step 04) */}
-          <div className="hidden md:flex justify-end pr-12 my-2 relative z-20">
+          <div className="flex justify-end pr-12 my-2 relative z-20">
             <div className="w-8 h-8 rounded-full bg-white border border-blue-200 shadow-sm flex items-center justify-center text-blue-600">
               <ArrowDown className="w-4 h-4" />
             </div>
@@ -183,7 +183,7 @@ export const HowWeWork: React.FC = () => {
             </div>
 
             {/* Arrow Pill 5 <- 6 */}
-            <div className="hidden md:flex absolute top-1/2 left-[31%] -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white border border-purple-200 shadow-sm items-center justify-center text-purple-600">
+            <div className="absolute top-1/2 left-[31%] -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white border border-purple-200 shadow-sm flex items-center justify-center text-purple-600">
               <ArrowLeft className="w-4 h-4" />
             </div>
 
@@ -193,7 +193,7 @@ export const HowWeWork: React.FC = () => {
             </div>
 
             {/* Arrow Pill 4 <- 5 */}
-            <div className="hidden md:flex absolute top-1/2 left-[64%] -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white border border-emerald-200 shadow-sm items-center justify-center text-emerald-700">
+            <div className="absolute top-1/2 left-[64%] -translate-y-1/2 z-20 w-8 h-8 rounded-full bg-white border border-emerald-200 shadow-sm flex items-center justify-center text-emerald-700">
               <ArrowLeft className="w-4 h-4" />
             </div>
 
@@ -204,6 +204,24 @@ export const HowWeWork: React.FC = () => {
 
           </div>
 
+        </div>
+
+        {/* MOBILE VIEW: Sticky Vertical Stacked Cards Deck */}
+        <div className="md:hidden flex flex-col relative pb-16">
+          {STEPS.map((step, index) => (
+            <div
+              key={step.number}
+              className="sticky w-full transition-transform duration-200"
+              style={{
+                top: `calc(5rem + ${index * 2.25}rem)`,
+                zIndex: index + 10,
+              }}
+            >
+              <div className="pb-8">
+                <StepCard step={step} />
+              </div>
+            </div>
+          ))}
         </div>
 
       </div>
@@ -217,7 +235,7 @@ const StepCard: React.FC<{ step: ProcessStep }> = ({ step }) => {
 
   return (
     <div
-      className={`group relative ${step.theme.cardBg} rounded-3xl p-8 border ${step.theme.borderColor} shadow-md hover:shadow-xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-1 min-h-[260px]`}
+      className={`group relative ${step.theme.cardBg} rounded-3xl p-8 border ${step.theme.borderColor} shadow-xl md:shadow-md transition-all duration-300 flex flex-col justify-between hover:-translate-y-1 min-h-[260px]`}
     >
       {/* 3D Push Pin Element */}
       <div className="absolute -top-3 left-1/2 -translate-x-1/2 z-20 flex flex-col items-center">
