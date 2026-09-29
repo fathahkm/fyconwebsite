@@ -18,7 +18,7 @@ export const DualDeliveryModel: React.FC = () => {
             className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 mt-2"
             style={{ fontFamily: "var(--font-jarkanda), Playfair Display, Georgia, serif" }}
           >
-            Two ways <span className="text-emerald-900">we help</span>
+            Two ways to  <span className="text-emerald-900"> get started</span>
           </h2>
           {/* CRITICAL RULE: NO paragraph under heading */}
         </div>
@@ -140,7 +140,7 @@ export const DualDeliveryModel: React.FC = () => {
             {/* CTA Button */}
             <div className="pt-2 z-10">
               <a
-                href="#contact"
+                href="#work"
                 className="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-slate-50 text-emerald-950 border border-emerald-900/25 hover:border-emerald-900/50 font-medium text-sm sm:text-base px-6 py-3.5 rounded-full shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-0.5 whitespace-nowrap"
               >
                 <span>Build a Custom Solution</span>
