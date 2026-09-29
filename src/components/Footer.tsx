@@ -2,6 +2,7 @@
 
 import React, { useState } from "react";
 import Image from "next/image";
+import Link from "next/link";
 import { ArrowRight, Facebook, Instagram, MessageCircle, Mail, CheckCircle2, Loader2 } from "lucide-react";
 
 export const Footer: React.FC = () => {
@@ -145,25 +146,25 @@ export const Footer: React.FC = () => {
               </h4>
               <ul className="space-y-2 text-xs sm:text-sm text-slate-400">
                 <li>
-                  <a href="#custom-solutions" className="hover:text-white transition-colors">
+                  <Link href="/#custom-solutions" className="hover:text-white transition-colors">
                     Services
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#products" className="hover:text-white transition-colors">
+                  <Link href="/#products" className="hover:text-white transition-colors">
                     Digital Products
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#work" className="hover:text-white transition-colors">
+                  <Link href="/#work" className="hover:text-white transition-colors">
                     Custom Solutions
-                  </a>
+                  </Link>
                 </li>
                 
                 <li>
-                  <a href="#about" className="hover:text-white transition-colors">
+                  <Link href="/#about" className="hover:text-white transition-colors">
                     How We Work
-                  </a>
+                  </Link>
                 </li>
               </ul>
             </div>
@@ -175,19 +176,19 @@ export const Footer: React.FC = () => {
               </h4>
               <ul className="space-y-2 text-xs sm:text-sm text-slate-400">
                 <li>
-                  <a href="#contact" className="hover:text-white transition-colors">
+                  <Link href="/#contact" className="hover:text-white transition-colors">
                     Contact
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#" className="hover:text-white transition-colors">
+                  <Link href="/privacy-policy" className="hover:text-white transition-colors">
                     Privacy Policy
-                  </a>
+                  </Link>
                 </li>
                 <li>
-                  <a href="#" className="hover:text-white transition-colors">
-                    Terms of Service
-                  </a>
+                  <Link href="/terms-and-conditions" className="hover:text-white transition-colors">
+                    Terms & Conditions
+                  </Link>
                 </li>
               </ul>
             </div>
@@ -244,18 +245,12 @@ export const Footer: React.FC = () => {
           <div>© 2026 Fycon. All rights reserved.</div>
 
           <div className="flex items-center gap-6">
-            <a href="#" className="hover:text-slate-300 transition-colors">
+            <Link href="/privacy-policy" className="hover:text-slate-300 transition-colors">
               Privacy Policy
-            </a>
-            <a href="#" className="hover:text-slate-300 transition-colors">
-              Terms of Service
-            </a>
-            {/* <a href="#" className="hover:text-slate-300 transition-colors">
-              Cookies
-            </a>
-            <a href="#" className="hover:text-slate-300 transition-colors">
-              Sitemap
-            </a> */}
+            </Link>
+            <Link href="/terms-and-conditions" className="hover:text-slate-300 transition-colors">
+              Terms & Conditions
+            </Link>
           </div>
         </div>
 
