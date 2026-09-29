@@ -40,7 +40,7 @@ const SERVICES: ServiceCard[] = [
     categoryTag: "WEBSITE",
     title: "Websites",
     description: "Fast, modern and conversion-focused websites for your business.",
-    tags: ["Business Sites", "Landing Pages", "CMS"],
+    tags: ["Business Sites", "Landing Pages", "SEO"],
     icon: Globe,
     theme: {
       bgGradient: "from-[#FFF5F5] via-[#FFF8F8] to-[#FFFDF9]",

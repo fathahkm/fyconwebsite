@@ -103,12 +103,12 @@ export const Footer: React.FC = () => {
                 </li>
                 <li>
                   <a href="#salonglow" className="hover:text-white transition-colors">
-                    SalonGlow
+                    Salonflow
                   </a>
                 </li>
                 <li>
-                  <a href="#persona" className="hover:text-white transition-colors">
-                    Persona
+                  <a href="#ledgr" className="hover:text-white transition-colors">
+                    Ledgr
                   </a>
                 </li>
                 <li>

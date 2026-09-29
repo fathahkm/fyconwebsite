@@ -40,27 +40,27 @@ export const FinalCTA: React.FC = () => {
                 
                 {/* WhatsApp Direct */}
                 <a
-                  href="https://wa.me/"
+                  href="https://wa.me/917306164334"
                   target="_blank"
                   rel="noopener noreferrer"
                   className="inline-flex items-center gap-2.5 bg-emerald-900 hover:bg-emerald-800 text-white font-medium text-xs sm:text-sm px-5 py-3 rounded-full shadow-md hover:shadow-lg transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap"
                 >
                   <MessageCircle className="w-4 h-4 fill-current text-white" />
-                  <span>WhatsApp Us Directly</span>
+                  <span>WhatsApp Us</span>
                 </a>
 
                 {/* Email Direct */}
                 <a
-                  href="mailto:hello@fycon.dev"
+                  href="mailto:hellofycon@gmail.com"
                   className="inline-flex items-center gap-2.5 bg-white hover:bg-slate-50 text-slate-800 border border-slate-200 font-medium text-xs sm:text-sm px-5 py-3 rounded-full shadow-xs hover:shadow-sm transition-all duration-200 hover:-translate-y-0.5 whitespace-nowrap"
                 >
                   <Mail className="w-4 h-4 text-emerald-800" />
-                  <span>hello@fycon.dev</span>
+                  <span>hellofycon@gmail.com</span>
                 </a>
 
                 {/* Schedule Call */}
                 <a
-                  href="#contact"
+                  href="tel:7306164334"
                   className="inline-flex items-center gap-2 bg-transparent hover:bg-emerald-950/5 text-slate-700 font-medium text-xs sm:text-sm px-4 py-3 rounded-full transition-all duration-200 whitespace-nowrap"
                 >
                   <Phone className="w-4 h-4 text-emerald-800" />
@@ -70,10 +70,10 @@ export const FinalCTA: React.FC = () => {
               </div>
 
               {/* Locked Response Note */}
-              <div className="pt-2 flex items-center gap-2 text-xs font-mono text-slate-500">
+              {/* <div className="pt-2 flex items-center gap-2 text-xs font-mono text-slate-500">
                 <span className="w-2 h-2 rounded-full bg-emerald-600" />
                 <span>Typical response time: under 4 hours • Mon – Sat</span>
-              </div>
+              </div> */}
 
             </div>
 
