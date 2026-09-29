@@ -1,13 +1,33 @@
 "use client";
 
-import React, { useState } from "react";
-import { ArrowRight, Search, Bell, Plus, TrendingUp, Car, Sparkles, CheckCircle2, Clock } from "lucide-react";
+import React, { useState, useRef, useEffect } from "react";
+import { ArrowRight, Search, Bell, Plus, TrendingUp, Car, Sparkles, CheckCircle2, Clock, ChevronDown, Check } from "lucide-react";
+
+const SERVICE_OPTIONS = [
+  { label: "Foam Wash", price: "₹450", tag: "Popular" },
+  { label: "Underbody Wash", price: "₹650" },
+  { label: "Interior Cleaning", price: "₹1,200" },
+  { label: "Full Detail Package", price: "₹2,400", tag: "Best Value" },
+];
 
 export const Hero: React.FC = () => {
   const [activeTab, setActiveTab] = useState("Dashboard");
   const [selectedService, setSelectedService] = useState("Foam Wash");
-  const [vehicleNumber, setVehicleNumber] = useState("KL-07-CE-4029");
+  const [isServiceDropdownOpen, setIsServiceDropdownOpen] = useState(false);
+  const [vehicleNumber, setVehicleNumber] = useState("KL-11-CE-5560");
   const [ticketCreated, setTicketCreated] = useState(false);
+
+  const dropdownRef = useRef<HTMLDivElement>(null);
+
+  useEffect(() => {
+    const handleClickOutside = (event: MouseEvent) => {
+      if (dropdownRef.current && !dropdownRef.current.contains(event.target as Node)) {
+        setIsServiceDropdownOpen(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickOutside);
+    return () => document.removeEventListener("mousedown", handleClickOutside);
+  }, []);
 
   const handleCreateTicket = (e: React.FormEvent) => {
     e.preventDefault();
@@ -184,7 +204,7 @@ export const Hero: React.FC = () => {
                               </thead>
                               <tbody className="divide-y divide-slate-50">
                                 <tr>
-                                  <td className="py-1.5 font-semibold text-slate-800">KL-07-CE-4029</td>
+                                  <td className="py-1.5 font-semibold text-slate-800">KL-11-CE-5560</td>
                                   <td className="py-1.5 text-slate-500">Foam + Underbody</td>
                                   <td className="py-1.5">
                                     <span className="px-1.5 py-0.5 rounded bg-emerald-100 text-emerald-800 font-semibold text-[9px]">
@@ -194,7 +214,7 @@ export const Hero: React.FC = () => {
                                   <td className="py-1.5 text-right font-medium text-slate-800">₹850</td>
                                 </tr>
                                 <tr>
-                                  <td className="py-1.5 font-semibold text-slate-800">KL-17-BM-9812</td>
+                                  <td className="py-1.5 font-semibold text-slate-800">KL-11-CE-5560</td>
                                   <td className="py-1.5 text-slate-500">Interior Deep Clean</td>
                                   <td className="py-1.5">
                                     <span className="px-1.5 py-0.5 rounded bg-blue-50 text-blue-700 font-semibold text-[9px]">
@@ -204,7 +224,7 @@ export const Hero: React.FC = () => {
                                   <td className="py-1.5 text-right font-medium text-slate-800">₹1,200</td>
                                 </tr>
                                 <tr>
-                                  <td className="py-1.5 font-semibold text-slate-800">KL-01-AX-3190</td>
+                                  <td className="py-1.5 font-semibold text-slate-800">KL-11-CE-5560</td>
                                   <td className="py-1.5 text-slate-500">Teflon Seal & Wash</td>
                                   <td className="py-1.5">
                                     <span className="px-1.5 py-0.5 rounded bg-amber-50 text-amber-700 font-semibold text-[9px]">
@@ -271,20 +291,67 @@ export const Hero: React.FC = () => {
                     />
                   </div>
 
-                  <div>
+                  {/* Custom Styled Service Package Dropdown */}
+                  <div className="relative" ref={dropdownRef}>
                     <label className="block text-[10px] font-semibold text-slate-500 mb-0.5">
                       Service Package
                     </label>
-                    <select
-                      value={selectedService}
-                      onChange={(e) => setSelectedService(e.target.value)}
-                      className="w-full bg-slate-50 border border-slate-200 rounded-md px-2.5 py-1 text-xs text-slate-800 focus:outline-none focus:border-emerald-700"
+                    <button
+                      type="button"
+                      onClick={() => setIsServiceDropdownOpen(!isServiceDropdownOpen)}
+                      className="w-full bg-slate-50 hover:bg-slate-100/80 border border-slate-200 rounded-md px-2.5 py-1.5 text-xs text-slate-800 flex items-center justify-between focus:outline-none focus:border-emerald-700 focus:ring-1 focus:ring-emerald-700/20 transition-all text-left"
                     >
-                      <option value="Foam Wash">Foam Wash</option>
-                      <option value="Underbody Wash">Underbody Wash</option>
-                      <option value="Interior Cleaning">Interior Cleaning</option>
-                      <option value="Full Detail Package">Full Detail Package</option>
-                    </select>
+                      <span className="font-medium text-slate-800 truncate">
+                        {selectedService}
+                      </span>
+                      <ChevronDown
+                        className={`w-3.5 h-3.5 text-slate-500 transition-transform duration-200 shrink-0 ml-1.5 ${
+                          isServiceDropdownOpen ? "rotate-180 text-emerald-800" : ""
+                        }`}
+                      />
+                    </button>
+
+                    {/* Custom Options List */}
+                    {isServiceDropdownOpen && (
+                      <div className="absolute left-0 right-0 top-full mt-1 bg-white/95 backdrop-blur-md border border-emerald-950/15 rounded-lg shadow-xl z-50 py-1 overflow-hidden transition-all duration-150">
+                        {SERVICE_OPTIONS.map((option) => {
+                          const isSelected = selectedService === option.label;
+                          return (
+                            <button
+                              key={option.label}
+                              type="button"
+                              onClick={() => {
+                                setSelectedService(option.label);
+                                setIsServiceDropdownOpen(false);
+                              }}
+                              className={`w-full text-left px-2.5 py-1.5 text-xs flex items-center justify-between transition-colors ${
+                                isSelected
+                                  ? "bg-emerald-50 text-emerald-950 font-semibold border-l-2 border-emerald-800"
+                                  : "text-slate-700 hover:bg-slate-50 hover:text-emerald-900"
+                              }`}
+                            >
+                              <div className="flex items-center gap-1.5 truncate">
+                                <div
+                                  className={`w-1.5 h-1.5 rounded-full shrink-0 ${
+                                    isSelected ? "bg-emerald-700" : "bg-slate-300"
+                                  }`}
+                                />
+                                <span className="truncate">{option.label}</span>
+                                {option.tag && (
+                                  <span className="text-[9px] px-1 py-0.2 bg-emerald-100/80 text-emerald-800 rounded font-medium shrink-0">
+                                    {option.tag}
+                                  </span>
+                                )}
+                              </div>
+                              <div className="flex items-center gap-1.5 shrink-0 ml-2">
+                                <span className="text-[10px] text-slate-400 font-medium">{option.price}</span>
+                                {isSelected && <Check className="w-3 h-3 text-emerald-800 shrink-0" />}
+                              </div>
+                            </button>
+                          );
+                        })}
+                      </div>
+                    )}
                   </div>
 
                   <button
