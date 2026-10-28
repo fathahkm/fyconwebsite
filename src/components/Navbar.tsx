@@ -34,22 +34,22 @@ export const Navbar: React.FC = () => {
         {/* Desktop Navigation Links */}
         <nav className="hidden md:flex items-center gap-8">
           <Link
-            href="/#products"
-            className="text-sm font-medium text-slate-700 hover:text-emerald-900 transition-colors"
-          >
-            Products
-          </Link>
-          <Link
-            href="/#work"
-            className="text-sm font-medium text-slate-700 hover:text-emerald-900 transition-colors"
-          >
-            Custom Solutions
-          </Link>
-          <Link
             href="/#about"
             className="text-sm font-medium text-slate-700 hover:text-emerald-900 transition-colors"
           >
-            Work
+            About
+          </Link>
+          <Link
+            href="/#services"
+            className="text-sm font-medium text-slate-700 hover:text-emerald-900 transition-colors"
+          >
+            Services
+          </Link>
+          <Link
+            href="/#process"
+            className="text-sm font-medium text-slate-700 hover:text-emerald-900 transition-colors"
+          >
+            How We Work
           </Link>
           <Link
             href="/#contact"
@@ -84,25 +84,25 @@ export const Navbar: React.FC = () => {
       {mobileMenuOpen && (
         <div className="md:hidden bg-[#FAF9F5] border-b border-emerald-950/10 px-6 py-6 space-y-4 shadow-lg animate-in slide-in-from-top duration-200">
           <Link
-            href="/#products"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block text-base font-medium text-slate-800 hover:text-emerald-900 py-1"
-          >
-            Products
-          </Link>
-          <Link
-            href="/#work"
-            onClick={() => setMobileMenuOpen(false)}
-            className="block text-base font-medium text-slate-800 hover:text-emerald-900 py-1"
-          >
-            Custom Solutions
-          </Link>
-          <Link
             href="/#about"
             onClick={() => setMobileMenuOpen(false)}
             className="block text-base font-medium text-slate-800 hover:text-emerald-900 py-1"
           >
-            work
+            About
+          </Link>
+          <Link
+            href="/#services"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block text-base font-medium text-slate-800 hover:text-emerald-900 py-1"
+          >
+            Services
+          </Link>
+          <Link
+            href="/#process"
+            onClick={() => setMobileMenuOpen(false)}
+            className="block text-base font-medium text-slate-800 hover:text-emerald-900 py-1"
+          >
+            How We Work
           </Link>
           <Link
             href="/#contact"

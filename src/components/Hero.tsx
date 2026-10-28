@@ -64,23 +64,23 @@ export const Hero: React.FC = () => {
 
           {/* Supporting Description */}
           <p className="text-sm sm:text-base text-slate-600 leading-relaxed max-w-md mx-auto">
-            From ready-to-use digital products to custom software, Fycon builds practical solutions around your requirements.
+            Crafting tailored web applications, business websites, and bespoke software solutions built around the way you work.
           </p>
 
           {/* Side-by-Side CTA Buttons */}
           <div className="grid grid-cols-2 gap-3 w-full max-w-sm mx-auto pt-1">
             <a
-              href="#products"
+              href="#services"
               className="bg-[#064E3B] hover:bg-[#065F46] text-white font-medium text-xs sm:text-sm py-3 px-3 rounded-full shadow-sm text-center transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center truncate"
             >
-              Digital Products
+              Our Services
             </a>
 
             <a
-              href="#custom-solutions"
+              href="#contact"
               className="bg-white border border-emerald-950/15 text-[#0F172A] hover:bg-slate-50 font-medium text-xs sm:text-sm py-3 px-3 rounded-full shadow-sm text-center transition-all duration-200 hover:-translate-y-0.5 active:translate-y-0 flex items-center justify-center truncate"
             >
-              Custom Solutions
+              Let&apos;s Talk
             </a>
           </div>
 
@@ -209,24 +209,24 @@ export const Hero: React.FC = () => {
 
             {/* Supporting Copy */}
             <p className="text-lg text-slate-600 max-w-lg leading-relaxed">
-              From ready-to-use digital products to custom software, Fycon builds practical solutions around your requirements.
+              Crafting tailored web applications, business websites, and bespoke software solutions built around the way you work.
             </p>
 
             {/* CTAs */}
             <div className="flex flex-row items-center gap-4 pt-2">
               <a
-                href="#products"
+                href="#services"
                 className="inline-flex items-center justify-center gap-2.5 bg-emerald-900 hover:bg-emerald-800 text-white font-medium text-base px-6 py-3.5 rounded-full shadow-md hover:shadow-xl transition-all duration-300 hover:-translate-y-0.5 active:translate-y-0 whitespace-nowrap"
               >
-                <span>Explore Digital Products</span>
+                <span>Explore Our Services</span>
                 <ArrowRight className="w-4 h-4 shrink-0" />
               </a>
 
               <a
-                href="#custom-solutions"
+                href="#contact"
                 className="inline-flex items-center justify-center gap-2.5 bg-white/80 hover:bg-white text-emerald-950 border border-emerald-950/15 font-medium text-base px-6 py-3.5 rounded-full shadow-sm hover:shadow-md transition-all duration-300 hover:-translate-y-0.5 whitespace-nowrap"
               >
-                <span>Build a Custom Solution</span>
+                <span>Start a Project</span>
                 <ArrowRight className="w-4 h-4 text-emerald-800 shrink-0" />
               </a>
             </div>

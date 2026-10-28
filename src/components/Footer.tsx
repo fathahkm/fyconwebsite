@@ -107,33 +107,43 @@ export const Footer: React.FC = () => {
             </div>
           </div>
 
-          {/* Col 2: Navigation Links (Products, Company, Support) */}
+          {/* Col 2: Navigation Links (Services, Company, Support) */}
           <div className="lg:col-span-5 grid grid-cols-3 gap-6">
             
-            {/* Products */}
+            {/* Services */}
             <div className="space-y-3">
               <h4 className="text-xs font-bold tracking-wider text-emerald-400 uppercase">
-                PRODUCTS
+                SERVICES
               </h4>
               <ul className="space-y-2 text-xs sm:text-sm text-slate-400">
                 <li>
-                  <a href="#washify" className="hover:text-white transition-colors">
-                    Washify
+                  <a href="/#services" className="hover:text-white transition-colors">
+                    Websites
                   </a>
                 </li>
                 <li>
-                  <a href="#salonglow" className="hover:text-white transition-colors">
-                    Salonflow
+                  <a href="/#services" className="hover:text-white transition-colors">
+                    Wedding Sites
                   </a>
                 </li>
                 <li>
-                  <a href="#ledgr" className="hover:text-white transition-colors">
-                    Ledgr
+                  <a href="/#services" className="hover:text-white transition-colors">
+                    E-commerce
                   </a>
                 </li>
                 <li>
-                  <a href="#shop-management" className="hover:text-white transition-colors">
-                    Shop Management
+                  <a href="/#services" className="hover:text-white transition-colors">
+                    Custom Software
+                  </a>
+                </li>
+                <li>
+                  <a href="/#services" className="hover:text-white transition-colors">
+                    Mobile Apps
+                  </a>
+                </li>
+                <li>
+                  <a href="/#services" className="hover:text-white transition-colors">
+                    Google Profile
                   </a>
                 </li>
               </ul>
@@ -146,24 +156,23 @@ export const Footer: React.FC = () => {
               </h4>
               <ul className="space-y-2 text-xs sm:text-sm text-slate-400">
                 <li>
-                  <Link href="/#custom-solutions" className="hover:text-white transition-colors">
+                  <Link href="/#about" className="hover:text-white transition-colors">
+                    About Fycon
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/#services" className="hover:text-white transition-colors">
                     Services
                   </Link>
                 </li>
                 <li>
-                  <Link href="/#products" className="hover:text-white transition-colors">
-                    Digital Products
-                  </Link>
-                </li>
-                <li>
-                  <Link href="/#work" className="hover:text-white transition-colors">
-                    Custom Solutions
-                  </Link>
-                </li>
-                
-                <li>
-                  <Link href="/#about" className="hover:text-white transition-colors">
+                  <Link href="/#process" className="hover:text-white transition-colors">
                     How We Work
+                  </Link>
+                </li>
+                <li>
+                  <Link href="/#contact" className="hover:text-white transition-colors">
+                    Contact Us
                   </Link>
                 </li>
               </ul>

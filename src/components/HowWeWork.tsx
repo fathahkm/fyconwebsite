@@ -124,7 +124,7 @@ const STEPS: ProcessStep[] = [
 
 export const HowWeWork: React.FC = () => {
   return (
-    <section id="about" className="py-20 md:py-28 bg-[#FAF9F5] border-t border-emerald-950/5 relative">
+    <section id="process" className="py-20 md:py-28 bg-[#FAF9F5] border-t border-emerald-950/5 relative">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         
         {/* Section Header */}

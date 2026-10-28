@@ -4,7 +4,7 @@ import { ScrollToTop } from "@/components/ScrollToTop";
 
 export const metadata: Metadata = {
   title: "Fycon — Independent Software Brand",
-  description: "Software built around the way you work. From ready-to-use digital products to custom software.",
+  description: "Software built around the way you work. Crafting tailored web applications, business websites, and bespoke software solutions.",
 };
 
 export default function RootLayout({

@@ -6,9 +6,9 @@ import {
   ChevronRight,
   Globe,
   ShoppingBag,
-  Code2,
+  Sparkles,
   Smartphone,
-  Monitor,
+  MapPin,
   Cpu,
   ArrowRight,
 } from "lucide-react";
@@ -36,11 +36,11 @@ interface ServiceCard {
 
 const SERVICES: ServiceCard[] = [
   {
-    id: "websites",
-    categoryTag: "WEBSITE",
-    title: "Websites",
-    description: "Fast, modern and conversion-focused websites for your business.",
-    tags: ["Business Sites", "Landing Pages", "SEO"],
+    id: "business-websites",
+    categoryTag: "BUSINESS WEBSITE",
+    title: "Business Websites",
+    description: "Fast, modern, and conversion-focused websites engineered to build brand credibility and win clients.",
+    tags: ["Brand Presence", "Landing Pages", "SEO & Speed"],
     icon: Globe,
     theme: {
       bgGradient: "from-[#FFF5F5] via-[#FFF8F8] to-[#FFFDF9]",
@@ -56,11 +56,31 @@ const SERVICES: ServiceCard[] = [
     },
   },
   {
+    id: "wedding-websites",
+    categoryTag: "CELEBRATION",
+    title: "Wedding Websites",
+    description: "Bespoke digital invitations, custom RSVP tracking, interactive itineraries, and photo memory galleries.",
+    tags: ["Digital Invites", "RSVP Tracker", "Event Schedules"],
+    icon: Sparkles,
+    theme: {
+      bgGradient: "from-[#FFF0F5] via-[#FFF6FA] to-[#FFFDF9]",
+      iconBg: "bg-pink-100",
+      iconColor: "text-pink-600",
+      tagBg: "bg-pink-50 border border-pink-200/50",
+      tagColor: "text-pink-700",
+      pillBg: "bg-pink-100/50",
+      pillColor: "text-pink-800",
+      buttonColor: "text-pink-700",
+      arrowBg: "bg-pink-100",
+      arrowColor: "text-pink-700",
+    },
+  },
+  {
     id: "ecommerce",
     categoryTag: "E-COMMERCE",
     title: "E-commerce",
-    description: "Online stores with secure payments, custom workflows and inventory management.",
-    tags: ["Payments", "Cart Flow", "Inventory"],
+    description: "Online stores with seamless checkout flows, secure payment gateways, and automated inventory management.",
+    tags: ["Payments", "Cart Flow", "Inventory Control"],
     icon: ShoppingBag,
     theme: {
       bgGradient: "from-[#FFF8F0] via-[#FFFBF5] to-[#FFFDF9]",
@@ -76,12 +96,32 @@ const SERVICES: ServiceCard[] = [
     },
   },
   {
-    id: "web-apps",
-    categoryTag: "WEB APP",
-    title: "Web Applications",
-    description: "Custom web apps, portals and SaaS platforms tailored to your operations.",
-    tags: ["SaaS", "Portals", "Internal Tools"],
-    icon: Code2,
+    id: "custom-software",
+    categoryTag: "CUSTOM SOFTWARE",
+    title: "Custom Software",
+    description: "End-to-end bespoke software solutions, internal management portals, and automated operations.",
+    tags: ["Bespoke Systems", "Internal Portals", "APIs & Automations"],
+    icon: Cpu,
+    theme: {
+      bgGradient: "from-[#ECFDF5] via-[#F4FBF7] to-[#FFFDF9]",
+      iconBg: "bg-emerald-200/60",
+      iconColor: "text-emerald-900",
+      tagBg: "bg-emerald-100/60 border border-emerald-300/50",
+      tagColor: "text-emerald-900",
+      pillBg: "bg-emerald-100/60",
+      pillColor: "text-emerald-950",
+      buttonColor: "text-emerald-950",
+      arrowBg: "bg-emerald-200/60",
+      arrowColor: "text-emerald-950",
+    },
+  },
+  {
+    id: "mobile-apps",
+    categoryTag: "MOBILE APP",
+    title: "Mobile Applications",
+    description: "Smooth, intuitive Android and iOS apps crafted for high engagement, performance, and everyday utility.",
+    tags: ["Android", "iOS", "Cross Platform"],
+    icon: Smartphone,
     theme: {
       bgGradient: "from-[#F0F7FF] via-[#F6FAFF] to-[#FFFDF9]",
       iconBg: "bg-blue-100",
@@ -96,32 +136,12 @@ const SERVICES: ServiceCard[] = [
     },
   },
   {
-    id: "mobile-apps",
-    categoryTag: "MOBILE APP",
-    title: "Mobile Applications",
-    description: "Android and iOS apps tailored for your business processes.",
-    tags: ["Android", "iOS", "Cross Platform"],
-    icon: Smartphone,
-    theme: {
-      bgGradient: "from-[#F0FDF4] via-[#F6FEF8] to-[#FFFDF9]",
-      iconBg: "bg-emerald-100",
-      iconColor: "text-emerald-700",
-      tagBg: "bg-emerald-50 border border-emerald-200/50",
-      tagColor: "text-emerald-800",
-      pillBg: "bg-emerald-100/50",
-      pillColor: "text-emerald-900",
-      buttonColor: "text-emerald-900",
-      arrowBg: "bg-emerald-100",
-      arrowColor: "text-emerald-900",
-    },
-  },
-  {
-    id: "desktop-apps",
-    categoryTag: "DESKTOP APP",
-    title: "Desktop Applications",
-    description: "High-performance native and cross-platform desktop software for specialized tasks.",
-    tags: ["Windows", "macOS", "Cross Platform"],
-    icon: Monitor,
+    id: "google-business-profile",
+    categoryTag: "LOCAL VISIBILITY",
+    title: "Google Business Profile",
+    description: "Profile setup, local map pack optimization, and customer review management to drive direct calls and visits.",
+    tags: ["Local SEO", "Maps Ranking", "Direct Calls"],
+    icon: MapPin,
     theme: {
       bgGradient: "from-[#F8F5FF] via-[#FCFAFF] to-[#FFFDF9]",
       iconBg: "bg-purple-100",
@@ -133,26 +153,6 @@ const SERVICES: ServiceCard[] = [
       buttonColor: "text-purple-800",
       arrowBg: "bg-purple-100",
       arrowColor: "text-purple-800",
-    },
-  },
-  {
-    id: "custom-software",
-    categoryTag: "CUSTOM SOFTWARE",
-    title: "Custom Software",
-    description: "End-to-end bespoke software solutions engineered precisely to your requirements.",
-    tags: ["Bespoke Systems", "APIs", "Integrations"],
-    icon: Cpu,
-    theme: {
-      bgGradient: "from-[#ECFDF5] via-[#F4FBF7] to-[#FFFDF9]",
-      iconBg: "bg-emerald-200/60",
-      iconColor: "text-emerald-900",
-      tagBg: "bg-emerald-100/60 border border-emerald-300/50",
-      tagColor: "text-emerald-900",
-      pillBg: "bg-emerald-100/60",
-      pillColor: "text-emerald-950",
-      buttonColor: "text-emerald-950",
-      arrowBg: "bg-emerald-200/60",
-      arrowColor: "text-emerald-950",
     },
   },
 ];
@@ -175,14 +175,14 @@ export const TailoredSoftware: React.FC = () => {
   };
 
   return (
-    <section id="work" className="py-20 md:py-28 bg-[#FAF9F5] border-t border-emerald-950/5">
+    <section id="services" className="py-20 md:py-28 bg-[#FAF9F5] border-t border-emerald-950/5">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         
         {/* Section Header with Carousel Navigation Buttons */}
         <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
           <div>
             <span className="text-xs font-bold tracking-widest text-emerald-900 uppercase">
-              TAILORED SOFTWARE
+              OUR SERVICES
             </span>
             <h2
               className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 mt-2 max-w-xl"
