@@ -50,7 +50,7 @@ const PRODUCTS: Product[] = [
 
 export const DigitalProducts: React.FC = () => {
   return (
-    <section id="products" className="py-20 md:py-28 bg-[#FAF9F5] border-t border-emerald-950/5">
+    <section id="products" className="py-20 md:py-28 bg-white border-t border-emerald-950/5">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         
         {/* Section Header */}
@@ -71,7 +71,7 @@ export const DigitalProducts: React.FC = () => {
           {PRODUCTS.map((product) => (
             <div
               key={product.id}
-              className="group bg-[#FFFDF9] rounded-3xl p-5 sm:p-6 border border-emerald-950/10 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-1"
+              className="group bg-white rounded-3xl p-5 sm:p-6 border border-emerald-950/10 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-1"
             >
               <div>
                 {/* Short Compact Image Preview */}

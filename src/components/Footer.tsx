@@ -47,12 +47,12 @@ export const Footer: React.FC = () => {
           {/* Col 1: Brand & Socials */}
           <div className="lg:col-span-4 space-y-5">
             <div className="flex items-center gap-2.5">
-              <div className="w-8 h-8 rounded-lg bg-white overflow-hidden p-0.5 border border-white/20">
+              <div className="w-9 h-9 rounded-xl bg-white overflow-hidden p-0.5 border border-white/20 shadow-sm">
                 <Image
-                  src="/logo.png"
+                  src="/favicon_io/apple-touch-icon.png"
                   alt="fycon logo"
-                  width={32}
-                  height={32}
+                  width={36}
+                  height={36}
                   className="w-full h-full object-contain"
                 />
               </div>
@@ -155,11 +155,6 @@ export const Footer: React.FC = () => {
                 COMPANY
               </h4>
               <ul className="space-y-2 text-xs sm:text-sm text-slate-400">
-                <li>
-                  <Link href="/#about" className="hover:text-white transition-colors">
-                    About Fycon
-                  </Link>
-                </li>
                 <li>
                   <Link href="/#services" className="hover:text-white transition-colors">
                     Services

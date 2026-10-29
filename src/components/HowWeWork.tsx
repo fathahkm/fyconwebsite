@@ -41,7 +41,7 @@ const STEPS: ProcessStep[] = [
       iconBg: "bg-rose-100",
       iconColor: "text-rose-600",
       numColor: "text-rose-300",
-      cardBg: "bg-gradient-to-b from-[#FFF5F5] to-[#FFFDF9]",
+      cardBg: "bg-gradient-to-b from-[#FFF5F5] to-white",
       borderColor: "border-rose-200/60",
     },
   },
@@ -56,7 +56,7 @@ const STEPS: ProcessStep[] = [
       iconBg: "bg-amber-100",
       iconColor: "text-amber-600",
       numColor: "text-amber-300",
-      cardBg: "bg-gradient-to-b from-[#FFF8F0] to-[#FFFDF9]",
+      cardBg: "bg-gradient-to-b from-[#FFF8F0] to-white",
       borderColor: "border-amber-200/60",
     },
   },
@@ -71,7 +71,7 @@ const STEPS: ProcessStep[] = [
       iconBg: "bg-blue-100",
       iconColor: "text-blue-600",
       numColor: "text-blue-300",
-      cardBg: "bg-gradient-to-b from-[#F0F7FF] to-[#FFFDF9]",
+      cardBg: "bg-gradient-to-b from-[#F0F7FF] to-white",
       borderColor: "border-blue-200/60",
     },
   },
@@ -86,7 +86,7 @@ const STEPS: ProcessStep[] = [
       iconBg: "bg-pink-100",
       iconColor: "text-pink-600",
       numColor: "text-pink-300",
-      cardBg: "bg-gradient-to-b from-[#FFF0F5] to-[#FFFDF9]",
+      cardBg: "bg-gradient-to-b from-[#FFF0F5] to-white",
       borderColor: "border-pink-200/60",
     },
   },
@@ -101,7 +101,7 @@ const STEPS: ProcessStep[] = [
       iconBg: "bg-emerald-100",
       iconColor: "text-emerald-700",
       numColor: "text-emerald-300",
-      cardBg: "bg-gradient-to-b from-[#F0FDF4] to-[#FFFDF9]",
+      cardBg: "bg-gradient-to-b from-[#F0FDF4] to-white",
       borderColor: "border-emerald-200/60",
     },
   },
@@ -116,7 +116,7 @@ const STEPS: ProcessStep[] = [
       iconBg: "bg-purple-100",
       iconColor: "text-purple-600",
       numColor: "text-purple-300",
-      cardBg: "bg-gradient-to-b from-[#F8F5FF] to-[#FFFDF9]",
+      cardBg: "bg-gradient-to-b from-[#F8F5FF] to-white",
       borderColor: "border-purple-200/60",
     },
   },
@@ -124,7 +124,7 @@ const STEPS: ProcessStep[] = [
 
 export const HowWeWork: React.FC = () => {
   return (
-    <section id="process" className="py-20 md:py-28 bg-[#FAF9F5] border-t border-emerald-950/5 relative">
+    <section id="process" className="py-20 md:py-28 bg-white border-t border-emerald-950/5 relative">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         
         {/* Section Header */}

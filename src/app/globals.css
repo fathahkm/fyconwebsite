@@ -11,7 +11,7 @@
 }
 
 body {
-  background-color: #FAF9F5;
+  background-color: #FFFFFF;
   color: #0F172A;
   font-family: var(--font-inter);
   overflow-x: hidden;
@@ -46,4 +46,44 @@ body {
   background: rgba(255, 255, 255, 0.92);
   backdrop-filter: blur(12px);
   border: 1px solid rgba(6, 78, 59, 0.08);
+}
+
+/* Globe Animations */
+@keyframes float-globe {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+}
+
+@keyframes spin-orbit {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes spin-orbit-reverse {
+  from {
+    transform: rotate(360deg);
+  }
+  to {
+    transform: rotate(0deg);
+  }
+}
+
+.animate-float-globe {
+  animation: float-globe 7s ease-in-out infinite;
+}
+
+.animate-spin-orbit {
+  animation: spin-orbit 25s linear infinite;
+}
+
+.animate-spin-orbit-reverse {
+  animation: spin-orbit-reverse 35s linear infinite;
 }

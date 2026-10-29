@@ -19,95 +19,93 @@ export const Navbar: React.FC = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-[#FAF9F5]/90 backdrop-blur-md border-b border-emerald-950/10 py-3.5 shadow-sm"
-          : "bg-transparent py-5"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 sm:py-5 ${
+        scrolled ? "bg-white/80 backdrop-blur-md border-b border-emerald-950/5 shadow-xs" : "bg-transparent"
       }`}
     >
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between">
-        {/* Logo */}
-        <Link href="/" className="flex items-center group focus:outline-none">
-          <Logo />
+      <div className="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between">
+        {/* Logo Squircle Badge */}
+        <Link href="/" className="flex items-center group focus:outline-none" aria-label="Fycon Home">
+          <Logo showWordmark={false} />
         </Link>
 
-        {/* Desktop Navigation Links */}
-        <nav className="hidden md:flex items-center gap-8">
+        {/* Center Floating Glassmorphism Navigation Box Specifically for Links */}
+        <nav className="hidden md:flex items-center bg-white/70 backdrop-blur-xl border border-white/80 ring-1 ring-emerald-950/10 px-6 py-2 rounded-full shadow-[0_8px_32px_0_rgba(6,78,59,0.08)] gap-7 transition-all duration-300 hover:bg-white/85 hover:shadow-[0_12px_36px_0_rgba(6,78,59,0.12)]">
           <Link
-            href="/#about"
-            className="text-sm font-medium text-slate-700 hover:text-emerald-900 transition-colors"
+            href="/"
+            className="text-xs sm:text-sm font-semibold text-emerald-950 hover:text-emerald-800 transition-colors"
           >
-            About
+            Home
           </Link>
           <Link
             href="/#services"
-            className="text-sm font-medium text-slate-700 hover:text-emerald-900 transition-colors"
+            className="text-xs sm:text-sm font-medium text-slate-700 hover:text-emerald-900 transition-colors"
           >
             Services
           </Link>
           <Link
             href="/#process"
-            className="text-sm font-medium text-slate-700 hover:text-emerald-900 transition-colors"
+            className="text-xs sm:text-sm font-medium text-slate-700 hover:text-emerald-900 transition-colors"
           >
             How We Work
           </Link>
           <Link
             href="/#contact"
-            className="text-sm font-medium text-slate-700 hover:text-emerald-900 transition-colors"
+            className="text-xs sm:text-sm font-medium text-slate-700 hover:text-emerald-900 transition-colors"
           >
             Contact
           </Link>
         </nav>
 
-        {/* CTA Button */}
+        {/* Right CTA Button ("Get Started") */}
         <div className="hidden md:flex items-center">
           <Link
             href="/#contact"
-            className="inline-flex items-center gap-2 bg-emerald-900 hover:bg-emerald-800 text-white text-sm font-medium px-5 py-2.5 rounded-full transition-all duration-200 shadow-md hover:shadow-lg hover:-translate-y-0.5 active:translate-y-0"
+            className="inline-flex items-center gap-2 bg-[#064E3B] hover:bg-[#065F46] text-white text-xs sm:text-sm font-medium px-6 py-2.5 rounded-full transition-all duration-200 shadow-sm hover:shadow-md hover:-translate-y-0.5 active:translate-y-0"
           >
-            <span>Let&apos;s Talk</span>
-            <ArrowRight className="w-4 h-4" />
+            <span>Get Started</span>
+            <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
         {/* Mobile menu toggle */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 rounded-lg text-slate-700 hover:bg-emerald-950/5 focus:outline-none"
+          className="md:hidden p-2 rounded-xl text-slate-700 hover:bg-emerald-950/5 focus:outline-none transition-colors"
           aria-label="Toggle Navigation Menu"
         >
           {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
       </div>
 
-      {/* Mobile Drawer */}
+      {/* Mobile Glassmorphic Dropdown Drawer */}
       {mobileMenuOpen && (
-        <div className="md:hidden bg-[#FAF9F5] border-b border-emerald-950/10 px-6 py-6 space-y-4 shadow-lg animate-in slide-in-from-top duration-200">
+        <div className="md:hidden max-w-7xl mx-5 mt-2 bg-white/90 backdrop-blur-xl border border-white/80 shadow-2xl rounded-2xl p-6 space-y-3 animate-in slide-in-from-top-2 duration-200 ring-1 ring-emerald-950/10">
           <Link
-            href="/#about"
+            href="/"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-base font-medium text-slate-800 hover:text-emerald-900 py-1"
+            className="block text-base font-semibold text-emerald-950 hover:text-emerald-900 py-1.5"
           >
-            About
+            Home
           </Link>
           <Link
             href="/#services"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-base font-medium text-slate-800 hover:text-emerald-900 py-1"
+            className="block text-base font-medium text-slate-800 hover:text-emerald-900 py-1.5"
           >
             Services
           </Link>
           <Link
             href="/#process"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-base font-medium text-slate-800 hover:text-emerald-900 py-1"
+            className="block text-base font-medium text-slate-800 hover:text-emerald-900 py-1.5"
           >
             How We Work
           </Link>
           <Link
             href="/#contact"
             onClick={() => setMobileMenuOpen(false)}
-            className="block text-base font-medium text-slate-800 hover:text-emerald-900 py-1"
+            className="block text-base font-medium text-slate-800 hover:text-emerald-900 py-1.5"
           >
             Contact
           </Link>
@@ -115,9 +113,9 @@ export const Navbar: React.FC = () => {
             <Link
               href="/#contact"
               onClick={() => setMobileMenuOpen(false)}
-              className="inline-flex items-center justify-center gap-2 w-full bg-emerald-900 hover:bg-emerald-800 text-white text-sm font-medium px-5 py-3 rounded-full transition-all"
+              className="inline-flex items-center justify-center gap-2 w-full bg-[#064E3B] hover:bg-[#065F46] text-white text-sm font-medium px-5 py-3 rounded-full transition-all shadow-sm"
             >
-              <span>Let&apos;s Talk</span>
+              <span>Get Started</span>
               <ArrowRight className="w-4 h-4" />
             </Link>
           </div>

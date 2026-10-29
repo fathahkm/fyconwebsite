@@ -12,11 +12,11 @@ import { Footer } from "@/components/Footer";
 
 export default function Home() {
   return (
-    <main className="min-h-screen bg-[#FAF9F5] text-[#0F172A] selection:bg-emerald-100 selection:text-emerald-900">
+    <main className="min-h-screen bg-white text-[#0F172A] selection:bg-emerald-100 selection:text-emerald-900">
       <Navbar />
       <Hero />
-      <AboutUs />
-      {/* Digital Products sections preserved for future activation */}
+      {/* Sections preserved for future activation */}
+      {/* <AboutUs /> */}
       {/* <DualDeliveryModel /> */}
       {/* <DigitalProducts /> */}
       <TailoredSoftware />

@@ -5,7 +5,7 @@ import { CheckCircle2, Code2, Users2, ShieldCheck, ArrowRight, Sparkles } from "
 
 export const AboutUs: React.FC = () => {
   return (
-    <section id="about" className="py-20 md:py-28 bg-[#FAF9F5] border-t border-emerald-950/5 relative overflow-hidden">
+    <section id="about" className="py-20 md:py-28 bg-white border-t border-emerald-950/5 relative overflow-hidden">
       {/* Background Soft Accent Glow */}
       <div className="absolute top-1/2 left-0 w-80 h-80 bg-emerald-100/30 rounded-full blur-3xl pointer-events-none -z-0" />
 
@@ -29,7 +29,7 @@ export const AboutUs: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-stretch">
           
           {/* LEFT: About Story & Mission Card */}
-          <div className="lg:col-span-6 bg-[#FFFDF9] rounded-3xl p-8 sm:p-10 border border-emerald-950/10 shadow-lg flex flex-col justify-between">
+          <div className="lg:col-span-6 bg-white rounded-3xl p-8 sm:p-10 border border-emerald-950/10 shadow-lg flex flex-col justify-between">
             <div className="space-y-6">
               
               <div className="inline-flex items-center gap-2 bg-emerald-50 border border-emerald-900/15 px-3 py-1 rounded-full text-xs font-semibold text-emerald-900">
@@ -95,7 +95,7 @@ export const AboutUs: React.FC = () => {
           <div className="lg:col-span-6 flex flex-col justify-between gap-4">
             
             {/* Pillar 1 */}
-            <div className="bg-[#FFFDF9] rounded-2xl p-6 sm:p-7 border border-emerald-950/10 shadow-sm hover:shadow-md transition-all duration-300 flex items-start gap-5 hover:-translate-y-0.5">
+            <div className="bg-white rounded-2xl p-6 sm:p-7 border border-emerald-950/10 shadow-sm hover:shadow-md transition-all duration-300 flex items-start gap-5 hover:-translate-y-0.5">
               <div className="w-12 h-12 rounded-2xl bg-emerald-100 text-emerald-900 flex items-center justify-center shrink-0 shadow-xs">
                 <Code2 className="w-6 h-6 stroke-[2]" />
               </div>
@@ -110,7 +110,7 @@ export const AboutUs: React.FC = () => {
             </div>
 
             {/* Pillar 2 */}
-            <div className="bg-[#FFFDF9] rounded-2xl p-6 sm:p-7 border border-emerald-950/10 shadow-sm hover:shadow-md transition-all duration-300 flex items-start gap-5 hover:-translate-y-0.5">
+            <div className="bg-white rounded-2xl p-6 sm:p-7 border border-emerald-950/10 shadow-sm hover:shadow-md transition-all duration-300 flex items-start gap-5 hover:-translate-y-0.5">
               <div className="w-12 h-12 rounded-2xl bg-amber-100 text-amber-800 flex items-center justify-center shrink-0 shadow-xs">
                 <Users2 className="w-6 h-6 stroke-[2]" />
               </div>
@@ -125,7 +125,7 @@ export const AboutUs: React.FC = () => {
             </div>
 
             {/* Pillar 3 */}
-            <div className="bg-[#FFFDF9] rounded-2xl p-6 sm:p-7 border border-emerald-950/10 shadow-sm hover:shadow-md transition-all duration-300 flex items-start gap-5 hover:-translate-y-0.5">
+            <div className="bg-white rounded-2xl p-6 sm:p-7 border border-emerald-950/10 shadow-sm hover:shadow-md transition-all duration-300 flex items-start gap-5 hover:-translate-y-0.5">
               <div className="w-12 h-12 rounded-2xl bg-blue-100 text-blue-700 flex items-center justify-center shrink-0 shadow-xs">
                 <ShieldCheck className="w-6 h-6 stroke-[2]" />
               </div>

@@ -6,7 +6,7 @@ import { ArrowRight, CheckCircle2 } from "lucide-react";
 
 export const DualDeliveryModel: React.FC = () => {
   return (
-    <section id="custom-solutions" className="py-20 md:py-28 bg-[#FAF9F5] border-t border-emerald-950/5">
+    <section id="custom-solutions" className="py-20 md:py-28 bg-white border-t border-emerald-950/5">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         
         {/* Section Header */}
@@ -27,7 +27,7 @@ export const DualDeliveryModel: React.FC = () => {
         <div className="grid grid-cols-1 lg:grid-cols-2 gap-8">
           
           {/* CARD 1: DIGITAL PRODUCTS */}
-          <div className="group relative bg-[#FFFDF9] rounded-3xl p-8 sm:p-10 border border-emerald-950/10 shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col justify-between overflow-hidden min-h-[380px]">
+          <div className="group relative bg-white rounded-3xl p-8 sm:p-10 border border-emerald-950/10 shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col justify-between overflow-hidden min-h-[380px]">
             
             {/* Top Tag */}
             <div className="relative z-10 max-w-xs sm:max-w-[260px]">
@@ -83,7 +83,7 @@ export const DualDeliveryModel: React.FC = () => {
             {/* Visual Right / Background Image (Full Vertical Height) */}
             <div className="absolute top-0 right-0 bottom-0 w-full lg:w-1/2 h-full pointer-events-none overflow-hidden rounded-r-3xl hidden sm:block">
               {/* Reduced Gradient Overlay for clearer image visibility */}
-              <div className="absolute inset-0 bg-gradient-to-r from-[#FFFDF9] via-[#FFFDF9]/20 to-transparent z-10" />
+              <div className="absolute inset-0 bg-gradient-to-r from-white via-white/20 to-transparent z-10" />
               <Image
                 src="/digital-products-mockup.png"
                 alt="Digital Products Washify Mobile App"
@@ -95,7 +95,7 @@ export const DualDeliveryModel: React.FC = () => {
           </div>
 
           {/* CARD 2: CUSTOM SOLUTIONS */}
-          <div className="group relative bg-[#FFFDF9] rounded-3xl p-8 sm:p-10 border border-emerald-950/10 shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col justify-between overflow-hidden min-h-[380px]">
+          <div className="group relative bg-white rounded-3xl p-8 sm:p-10 border border-emerald-950/10 shadow-lg hover:shadow-2xl transition-all duration-300 flex flex-col justify-between overflow-hidden min-h-[380px]">
             
             {/* Top Tag */}
             <div className="relative z-10 max-w-xs sm:max-w-[260px]">
@@ -151,7 +151,7 @@ export const DualDeliveryModel: React.FC = () => {
             {/* Visual Right / Background Image (Full Vertical Height) */}
             <div className="absolute top-0 right-0 bottom-0 w-full lg:w-1/2 h-full pointer-events-none overflow-hidden rounded-r-3xl hidden sm:block">
               {/* Reduced Gradient Overlay for clearer image visibility */}
-              <div className="absolute inset-0 bg-gradient-to-r from-[#FFFDF9] via-[#FFFDF9]/20 to-transparent z-10" />
+              <div className="absolute inset-0 bg-gradient-to-r from-white via-white/20 to-transparent z-10" />
               <Image
                 src="/custom-solutions-mockup.png"
                 alt="Custom Solutions Architecture"

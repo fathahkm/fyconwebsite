@@ -1,5 +1,5 @@
 import React from "react";
-import Metadata from "next";
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowLeft, ShieldCheck, Mail, ArrowUpRight } from "lucide-react";
 import { Logo } from "@/components/Logo";
@@ -23,9 +23,9 @@ const sections = [
 
 export default function PrivacyPolicyPage() {
   return (
-    <div className="min-h-screen bg-[#FAF9F5] text-[#0F172A] selection:bg-emerald-100 selection:text-emerald-900 flex flex-col justify-between">
+    <div className="min-h-screen bg-white text-[#0F172A] selection:bg-emerald-100 selection:text-emerald-900 flex flex-col justify-between">
       {/* Top Header */}
-      <header className="sticky top-0 z-50 bg-[#FAF9F5]/90 backdrop-blur-md border-b border-emerald-950/10 py-4">
+      <header className="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-emerald-950/10 py-4">
         <div className="max-w-7xl mx-auto px-6 sm:px-8 flex items-center justify-between">
           <Link href="/" className="flex items-center group focus:outline-none">
             <Logo />

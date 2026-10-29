@@ -43,7 +43,7 @@ const SERVICES: ServiceCard[] = [
     tags: ["Brand Presence", "Landing Pages", "SEO & Speed"],
     icon: Globe,
     theme: {
-      bgGradient: "from-[#FFF5F5] via-[#FFF8F8] to-[#FFFDF9]",
+      bgGradient: "from-[#FFF5F5] via-[#FFF8F8] to-white",
       iconBg: "bg-rose-100",
       iconColor: "text-rose-600",
       tagBg: "bg-rose-50 border border-rose-200/50",
@@ -63,7 +63,7 @@ const SERVICES: ServiceCard[] = [
     tags: ["Digital Invites", "RSVP Tracker", "Event Schedules"],
     icon: Sparkles,
     theme: {
-      bgGradient: "from-[#FFF0F5] via-[#FFF6FA] to-[#FFFDF9]",
+      bgGradient: "from-[#FFF0F5] via-[#FFF6FA] to-white",
       iconBg: "bg-pink-100",
       iconColor: "text-pink-600",
       tagBg: "bg-pink-50 border border-pink-200/50",
@@ -83,7 +83,7 @@ const SERVICES: ServiceCard[] = [
     tags: ["Payments", "Cart Flow", "Inventory Control"],
     icon: ShoppingBag,
     theme: {
-      bgGradient: "from-[#FFF8F0] via-[#FFFBF5] to-[#FFFDF9]",
+      bgGradient: "from-[#FFF8F0] via-[#FFFBF5] to-white",
       iconBg: "bg-amber-100",
       iconColor: "text-amber-600",
       tagBg: "bg-amber-50 border border-amber-200/50",
@@ -103,7 +103,7 @@ const SERVICES: ServiceCard[] = [
     tags: ["Bespoke Systems", "Internal Portals", "APIs & Automations"],
     icon: Cpu,
     theme: {
-      bgGradient: "from-[#ECFDF5] via-[#F4FBF7] to-[#FFFDF9]",
+      bgGradient: "from-[#ECFDF5] via-[#F4FBF7] to-white",
       iconBg: "bg-emerald-200/60",
       iconColor: "text-emerald-900",
       tagBg: "bg-emerald-100/60 border border-emerald-300/50",
@@ -123,7 +123,7 @@ const SERVICES: ServiceCard[] = [
     tags: ["Android", "iOS", "Cross Platform"],
     icon: Smartphone,
     theme: {
-      bgGradient: "from-[#F0F7FF] via-[#F6FAFF] to-[#FFFDF9]",
+      bgGradient: "from-[#F0F7FF] via-[#F6FAFF] to-white",
       iconBg: "bg-blue-100",
       iconColor: "text-blue-600",
       tagBg: "bg-blue-50 border border-blue-200/50",
@@ -143,7 +143,7 @@ const SERVICES: ServiceCard[] = [
     tags: ["Local SEO", "Maps Ranking", "Direct Calls"],
     icon: MapPin,
     theme: {
-      bgGradient: "from-[#F8F5FF] via-[#FCFAFF] to-[#FFFDF9]",
+      bgGradient: "from-[#F8F5FF] via-[#FCFAFF] to-white",
       iconBg: "bg-purple-100",
       iconColor: "text-purple-600",
       tagBg: "bg-purple-50 border border-purple-200/50",
@@ -175,7 +175,7 @@ export const TailoredSoftware: React.FC = () => {
   };
 
   return (
-    <section id="services" className="py-20 md:py-28 bg-[#FAF9F5] border-t border-emerald-950/5">
+    <section id="services" className="py-20 md:py-28 bg-white border-t border-emerald-950/5">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         
         {/* Section Header with Carousel Navigation Buttons */}
@@ -188,7 +188,7 @@ export const TailoredSoftware: React.FC = () => {
               className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 mt-2 max-w-xl"
               style={{ fontFamily: "var(--font-jarkanda), Playfair Display, Georgia, serif" }}
             >
-              Need something built <span className="text-emerald-900">specifically for you?</span>
+              what we offers <span className="text-emerald-900"></span>
             </h2>
             {/* CRITICAL RULE: NO paragraph below heading */}
           </div>

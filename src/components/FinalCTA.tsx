@@ -5,11 +5,11 @@ import { MessageSquare, Mail, Phone, ArrowRight, MessageCircle } from "lucide-re
 
 export const FinalCTA: React.FC = () => {
   return (
-    <section id="contact" className="py-16 md:py-24 bg-[#FAF9F5] relative overflow-hidden">
+    <section id="contact" className="py-16 md:py-24 bg-white relative overflow-hidden">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         
         {/* Rounded Elevated CTA Container */}
-        <div className="relative bg-gradient-to-br from-[#FFFDF9] via-white to-emerald-50/30 rounded-3xl p-8 sm:p-12 lg:p-16 border border-emerald-950/10 shadow-xl overflow-hidden">
+        <div className="relative bg-gradient-to-br from-white via-white to-emerald-50/30 rounded-3xl p-8 sm:p-12 lg:p-16 border border-emerald-950/10 shadow-xl overflow-hidden">
           
           {/* Subtle Ambient Background Light */}
           <div className="absolute top-0 right-0 w-96 h-96 bg-emerald-100/40 rounded-full blur-3xl pointer-events-none -z-0" />
