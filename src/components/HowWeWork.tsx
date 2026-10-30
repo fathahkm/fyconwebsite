@@ -127,8 +127,8 @@ export const HowWeWork: React.FC = () => {
     <section id="process" className="py-20 md:py-28 bg-white border-t border-emerald-950/5 relative">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         
-        {/* Section Header */}
-        <div className="mb-14 md:mb-20">
+        {/* Section Header (Centered like What We Offer) */}
+        <div className="text-center mb-14 md:mb-20">
           <span className="text-xs font-bold tracking-widest text-emerald-900 uppercase">
             OUR PROCESS
           </span>

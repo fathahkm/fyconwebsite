@@ -1,0 +1,10 @@
+{
+  "mcpServers": {
+    "figma": {
+      "serverUrl": "https://mcp.figma.com/mcp",
+      "headers": {
+        "X-Figma-Token": "figd_muzn_ultTTS6_rmU9wLTopZqnBfUZkZcoRd72QCC"
+      }
+    }
+  }
+}

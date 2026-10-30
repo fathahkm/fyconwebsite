@@ -1,6 +1,6 @@
 "use client";
 
-import React, { useRef } from "react";
+import React, { useState } from "react";
 import {
   ChevronLeft,
   ChevronRight,
@@ -158,151 +158,177 @@ const SERVICES: ServiceCard[] = [
 ];
 
 export const TailoredSoftware: React.FC = () => {
-  const carouselRef = useRef<HTMLDivElement>(null);
+  const [activeIndex, setActiveIndex] = useState(0);
+  const [touchStart, setTouchStart] = useState<number | null>(null);
+  const [touchEnd, setTouchEnd] = useState<number | null>(null);
 
-  const scrollLeft = () => {
-    if (carouselRef.current) {
-      const scrollAmount = window.innerWidth < 768 ? carouselRef.current.clientWidth : 360;
-      carouselRef.current.scrollBy({ left: -scrollAmount, behavior: "smooth" });
-    }
+  const prevCard = () => {
+    setActiveIndex((prev) => (prev === 0 ? SERVICES.length - 1 : prev - 1));
   };
 
-  const scrollRight = () => {
-    if (carouselRef.current) {
-      const scrollAmount = window.innerWidth < 768 ? carouselRef.current.clientWidth : 360;
-      carouselRef.current.scrollBy({ left: scrollAmount, behavior: "smooth" });
+  const nextCard = () => {
+    setActiveIndex((prev) => (prev === SERVICES.length - 1 ? 0 : prev + 1));
+  };
+
+  // Touch Swipe Handlers for mobile screens
+  const minSwipeDistance = 45;
+
+  const onTouchStart = (e: React.TouchEvent) => {
+    setTouchEnd(null);
+    setTouchStart(e.targetTouches[0].clientX);
+  };
+
+  const onTouchMove = (e: React.TouchEvent) => {
+    setTouchEnd(e.targetTouches[0].clientX);
+  };
+
+  const onTouchEnd = () => {
+    if (!touchStart || !touchEnd) return;
+    const distance = touchStart - touchEnd;
+    const isLeftSwipe = distance > minSwipeDistance;
+    const isRightSwipe = distance < -minSwipeDistance;
+
+    if (isLeftSwipe) {
+      nextCard();
+    } else if (isRightSwipe) {
+      prevCard();
     }
   };
 
   return (
-    <section id="services" className="py-20 md:py-28 bg-white border-t border-emerald-950/5">
-      <div className="max-w-7xl mx-auto px-6 sm:px-8">
+    <section id="services" className="py-20 md:py-28 bg-white border-t border-emerald-950/5 overflow-hidden">
+      <div className="max-w-7xl mx-auto px-4 sm:px-8">
         
-        {/* Section Header with Carousel Navigation Buttons */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12 md:mb-16">
-          <div>
-            <span className="text-xs font-bold tracking-widest text-emerald-900 uppercase">
-              OUR SERVICES
-            </span>
-            <h2
-              className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 mt-2 max-w-xl"
-              style={{ fontFamily: "var(--font-jarkanda), Playfair Display, Georgia, serif" }}
-            >
-              what we offers <span className="text-emerald-900"></span>
-            </h2>
-            {/* CRITICAL RULE: NO paragraph below heading */}
-          </div>
-
-          {/* Carousel Arrows (Desktop) */}
-          <div className="hidden md:flex items-center gap-3">
-            <button
-              onClick={scrollLeft}
-              className="w-11 h-11 rounded-full bg-slate-200/60 hover:bg-emerald-100 text-slate-700 hover:text-emerald-900 flex items-center justify-center transition-all duration-200 active:scale-95"
-              aria-label="Scroll left"
-            >
-              <ChevronLeft className="w-5 h-5" />
-            </button>
-
-            <button
-              onClick={scrollRight}
-              className="w-11 h-11 rounded-full bg-slate-900 hover:bg-emerald-900 text-white flex items-center justify-center transition-all duration-200 active:scale-95 shadow-md"
-              aria-label="Scroll right"
-            >
-              <ChevronRight className="w-5 h-5" />
-            </button>
-          </div>
+        {/* Section Header */}
+        <div className="text-center mb-10 md:mb-14">
+          <span className="text-xs font-bold tracking-widest text-emerald-900 uppercase">
+            OUR SERVICES
+          </span>
+          <h2
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 mt-2"
+            style={{ fontFamily: "var(--font-jarkanda), Playfair Display, Georgia, serif" }}
+          >
+            What We <span className="text-emerald-900">Offer</span>
+          </h2>
         </div>
 
-        {/* Carousel Wrapper with Mobile Floating Arrow */}
-        <div className="relative">
-          {/* Mobile Floating Right Scroll Arrow - Vertically Centered */}
-          <button
-            onClick={scrollRight}
-            className="md:hidden absolute right-1 sm:right-2 top-1/2 -translate-y-1/2 z-20 w-11 h-11 rounded-full bg-emerald-900 hover:bg-emerald-950 text-white flex items-center justify-center shadow-xl border border-emerald-800/40 active:scale-95 backdrop-blur-md"
-            aria-label="Next card"
-          >
-            <ChevronRight className="w-6 h-6" />
-          </button>
+        {/* Focused 3D Tiered Card Stack Stage with Touch Gestures */}
+        <div
+          onTouchStart={onTouchStart}
+          onTouchMove={onTouchMove}
+          onTouchEnd={onTouchEnd}
+          className="relative w-full h-[470px] sm:h-[490px] md:h-[510px] flex items-center justify-center touch-pan-y"
+        >
+          {SERVICES.map((service, index) => {
+            // Calculate relative offset from active card
+            let offset = index - activeIndex;
+            if (offset < -Math.floor(SERVICES.length / 2)) offset += SERVICES.length;
+            if (offset > Math.floor(SERVICES.length / 2)) offset -= SERVICES.length;
 
-          {/* Horizontal Scrolling Carousel Container */}
-          <div
-            ref={carouselRef}
-            className="flex gap-4 md:gap-6 overflow-x-auto scroll-smooth pb-8 -mx-6 px-6 sm:-mx-8 sm:px-8 no-scrollbar snap-x snap-mandatory"
-            style={{ scrollbarWidth: "none", msOverflowStyle: "none" }}
-          >
-            {SERVICES.map((service) => {
-              const Icon = service.icon;
-              return (
-                <div
-                  key={service.id}
-                  className="w-full md:w-[300px] lg:w-[340px] shrink-0 snap-center flex justify-center"
-                >
-                  <div
-                    className={`w-full max-w-[310px] sm:max-w-[340px] md:max-w-none bg-gradient-to-b ${service.theme.bgGradient} rounded-3xl p-7 border border-emerald-950/10 shadow-sm hover:shadow-xl transition-all duration-300 flex flex-col justify-between hover:-translate-y-1 min-h-[380px]`}
+            const isCenter = offset === 0;
+            const isLeft = offset === -1;
+            const isRight = offset === 1;
+            const isFarLeft = offset <= -2;
+            const isFarRight = offset >= 2;
+
+            const Icon = service.icon;
+
+            return (
+              <div
+                key={service.id}
+                onClick={() => setActiveIndex(index)}
+                className={`absolute transition-all duration-500 ease-out cursor-pointer select-none rounded-3xl p-6 sm:p-7 border flex flex-col justify-between ${
+                  isCenter
+                    ? "z-30 w-[84%] max-w-[340px] sm:max-w-[360px] md:max-w-[380px] h-[450px] sm:h-[470px] shadow-[0_25px_60px_-15px_rgba(6,78,59,0.25)] border-emerald-900/20 scale-100 opacity-100 translate-x-0"
+                    : isLeft
+                    ? "z-20 w-[80%] max-w-[320px] sm:max-w-[340px] md:max-w-[350px] h-[410px] sm:h-[430px] -translate-x-[55%] sm:-translate-x-[68%] md:-translate-x-[82%] lg:-translate-x-[92%] scale-90 sm:scale-[0.88] opacity-60 md:opacity-75 shadow-lg border-slate-200 hover:opacity-90"
+                    : isRight
+                    ? "z-20 w-[80%] max-w-[320px] sm:max-w-[340px] md:max-w-[350px] h-[410px] sm:h-[430px] translate-x-[55%] sm:translate-x-[68%] md:translate-x-[82%] lg:translate-x-[92%] scale-90 sm:scale-[0.88] opacity-60 md:opacity-75 shadow-lg border-slate-200 hover:opacity-90"
+                    : isFarLeft
+                    ? "z-10 w-[75%] max-w-[300px] h-[370px] -translate-x-[110%] md:-translate-x-[155%] lg:-translate-x-[170%] scale-[0.78] opacity-0 lg:opacity-40 pointer-events-none"
+                    : "z-10 w-[75%] max-w-[300px] h-[370px] translate-x-[110%] md:translate-x-[155%] lg:translate-x-[170%] scale-[0.78] opacity-0 lg:opacity-40 pointer-events-none"
+                } bg-gradient-to-b ${service.theme.bgGradient}`}
+              >
+                <div>
+                  {/* Top Bar: Icon Squircle + Category Pill */}
+                  <div className="flex items-center justify-between mb-5 sm:mb-6">
+                    <div
+                      className={`w-12 h-12 rounded-2xl ${service.theme.iconBg} ${service.theme.iconColor} flex items-center justify-center shadow-xs`}
+                    >
+                      <Icon className="w-6 h-6 stroke-[2]" />
+                    </div>
+
+                    <span
+                      className={`px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase ${service.theme.tagBg} ${service.theme.tagColor}`}
+                    >
+                      {service.categoryTag}
+                    </span>
+                  </div>
+
+                  {/* Title */}
+                  <h3
+                    className="text-2xl font-bold text-slate-900 mb-2.5 tracking-tight"
+                    style={{ fontFamily: "var(--font-jarkanda), Playfair Display, Georgia, serif" }}
                   >
-                    <div>
-                      {/* Top Bar: Icon Squircle + Category Pill */}
-                      <div className="flex items-center justify-between mb-6">
-                        <div
-                          className={`w-12 h-12 rounded-2xl ${service.theme.iconBg} ${service.theme.iconColor} flex items-center justify-center shadow-xs`}
-                        >
-                          <Icon className="w-6 h-6 stroke-[2]" />
-                        </div>
+                    {service.title}
+                  </h3>
 
-                        <span
-                          className={`px-3 py-1 rounded-full text-[10px] font-bold tracking-wider uppercase ${service.theme.tagBg} ${service.theme.tagColor}`}
-                        >
-                          {service.categoryTag}
-                        </span>
-                      </div>
+                  {/* Description */}
+                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-5 min-h-[46px]">
+                    {service.description}
+                  </p>
 
-                      {/* Title */}
-                      <h3
-                        className="text-2xl font-bold text-slate-900 mb-3 tracking-tight"
-                        style={{ fontFamily: "var(--font-jarkanda), Playfair Display, Georgia, serif" }}
+                  {/* Tags Row */}
+                  <div className="flex flex-wrap gap-1.5 mb-4">
+                    {service.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className={`px-2.5 py-1 text-[11px] font-medium rounded-full ${service.theme.pillBg} ${service.theme.pillColor}`}
                       >
-                        {service.title}
-                      </h3>
-
-                      {/* Description */}
-                      <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-6 min-h-[48px]">
-                        {service.description}
-                      </p>
-
-                      {/* Tags Row */}
-                      <div className="flex flex-wrap gap-1.5 mb-6">
-                        {service.tags.map((tag) => (
-                          <span
-                            key={tag}
-                            className={`px-2.5 py-1 text-[11px] font-medium rounded-full ${service.theme.pillBg} ${service.theme.pillColor}`}
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
-                    </div>
-
-                    {/* Bottom CTA Button */}
-                    <div>
-                      <a
-                        href="#contact"
-                        className="w-full bg-white hover:bg-slate-50 text-slate-900 border border-slate-200/80 px-5 py-3 rounded-full flex items-center justify-between shadow-sm hover:shadow-md transition-all duration-200 group"
-                      >
-                        <span className={`text-xs sm:text-sm font-bold ${service.theme.buttonColor}`}>
-                          Get Started
-                        </span>
-                        <div
-                          className={`w-7 h-7 rounded-full ${service.theme.arrowBg} ${service.theme.arrowColor} flex items-center justify-center transition-transform group-hover:translate-x-0.5`}
-                        >
-                          <ArrowRight className="w-3.5 h-3.5" />
-                        </div>
-                      </a>
-                    </div>
+                        {tag}
+                      </span>
+                    ))}
                   </div>
                 </div>
-              );
-            })}
-          </div>
+
+                {/* Bottom CTA Button */}
+                <div className="pt-2">
+                  <a
+                    href="#contact"
+                    className="w-full bg-white hover:bg-slate-50 text-slate-900 border border-slate-200/80 px-5 py-3 rounded-full flex items-center justify-between shadow-sm hover:shadow-md transition-all duration-200 group"
+                  >
+                    <span className={`text-xs sm:text-sm font-bold ${service.theme.buttonColor}`}>
+                      Get Started
+                    </span>
+                    <div
+                      className={`w-7 h-7 rounded-full ${service.theme.arrowBg} ${service.theme.arrowColor} flex items-center justify-center transition-transform group-hover:translate-x-0.5`}
+                    >
+                      <ArrowRight className="w-3.5 h-3.5" />
+                    </div>
+                  </a>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Bottom Centered Carousel Navigation Arrows (Matching Reference Image) */}
+        <div className="flex items-center justify-center gap-4 mt-8 md:mt-10">
+          <button
+            onClick={prevCard}
+            className="w-12 h-12 rounded-full bg-white border border-slate-300 text-slate-800 hover:border-emerald-900 hover:text-emerald-950 flex items-center justify-center transition-all duration-200 active:scale-95 shadow-sm hover:shadow-md"
+            aria-label="Previous service"
+          >
+            <ChevronLeft className="w-5 h-5" />
+          </button>
+
+          <button
+            onClick={nextCard}
+            className="w-12 h-12 rounded-full bg-white border border-slate-300 text-slate-800 hover:border-emerald-900 hover:text-emerald-950 flex items-center justify-center transition-all duration-200 active:scale-95 shadow-sm hover:shadow-md"
+            aria-label="Next service"
+          >
+            <ChevronRight className="w-5 h-5" />
+          </button>
         </div>
 
       </div>
