@@ -40,7 +40,7 @@ const SERVICES: ServiceCard[] = [
     categoryTag: "BUSINESS WEBSITE",
     title: "Business Websites",
     description: "Fast, modern, and conversion-focused websites engineered to build brand credibility and win clients.",
-    tags: ["Brand Presence", "Landing Pages", "SEO & Speed"],
+    tags: ["Brand Presence", "SEO & Speed", "Landing Pages"],
     icon: Globe,
     theme: {
       bgGradient: "from-[#FFF5F5] via-[#FFF8F8] to-white",
@@ -100,7 +100,7 @@ const SERVICES: ServiceCard[] = [
     categoryTag: "CUSTOM SOFTWARE",
     title: "Custom Software",
     description: "End-to-end bespoke software solutions, internal management portals, and automated operations.",
-    tags: ["Bespoke Systems", "Internal Portals", "APIs & Automations"],
+    tags: ["Bespoke Systems", "APIs & Automations", "Internal Portals"],
     icon: Cpu,
     theme: {
       bgGradient: "from-[#ECFDF5] via-[#F4FBF7] to-white",
@@ -217,7 +217,7 @@ export const TailoredSoftware: React.FC = () => {
           onTouchStart={onTouchStart}
           onTouchMove={onTouchMove}
           onTouchEnd={onTouchEnd}
-          className="relative w-full h-[470px] sm:h-[490px] md:h-[510px] flex items-center justify-center touch-pan-y"
+          className="relative w-full h-[410px] sm:h-[430px] md:h-[450px] flex items-center justify-center touch-pan-y"
         >
           {SERVICES.map((service, index) => {
             // Calculate relative offset from active card
@@ -239,14 +239,14 @@ export const TailoredSoftware: React.FC = () => {
                 onClick={() => setActiveIndex(index)}
                 className={`absolute transition-all duration-500 ease-out cursor-pointer select-none rounded-3xl p-6 sm:p-7 border flex flex-col justify-between ${
                   isCenter
-                    ? "z-30 w-[84%] max-w-[340px] sm:max-w-[360px] md:max-w-[380px] h-[450px] sm:h-[470px] shadow-[0_25px_60px_-15px_rgba(6,78,59,0.25)] border-emerald-900/20 scale-100 opacity-100 translate-x-0"
+                    ? "z-30 w-[84%] max-w-[340px] sm:max-w-[360px] md:max-w-[380px] h-[390px] sm:h-[410px] shadow-[0_25px_60px_-15px_rgba(6,78,59,0.25)] border-emerald-900/20 scale-100 opacity-100 translate-x-0"
                     : isLeft
-                    ? "z-20 w-[80%] max-w-[320px] sm:max-w-[340px] md:max-w-[350px] h-[410px] sm:h-[430px] -translate-x-[55%] sm:-translate-x-[68%] md:-translate-x-[82%] lg:-translate-x-[92%] scale-90 sm:scale-[0.88] opacity-60 md:opacity-75 shadow-lg border-slate-200 hover:opacity-90"
+                    ? "z-20 w-[80%] max-w-[320px] sm:max-w-[340px] md:max-w-[350px] h-[360px] sm:h-[380px] -translate-x-[55%] sm:-translate-x-[68%] md:-translate-x-[82%] lg:-translate-x-[92%] scale-90 sm:scale-[0.88] opacity-60 md:opacity-75 shadow-lg border-slate-200 hover:opacity-90"
                     : isRight
-                    ? "z-20 w-[80%] max-w-[320px] sm:max-w-[340px] md:max-w-[350px] h-[410px] sm:h-[430px] translate-x-[55%] sm:translate-x-[68%] md:translate-x-[82%] lg:translate-x-[92%] scale-90 sm:scale-[0.88] opacity-60 md:opacity-75 shadow-lg border-slate-200 hover:opacity-90"
+                    ? "z-20 w-[80%] max-w-[320px] sm:max-w-[340px] md:max-w-[350px] h-[360px] sm:h-[380px] translate-x-[55%] sm:translate-x-[68%] md:translate-x-[82%] lg:translate-x-[92%] scale-90 sm:scale-[0.88] opacity-60 md:opacity-75 shadow-lg border-slate-200 hover:opacity-90"
                     : isFarLeft
-                    ? "z-10 w-[75%] max-w-[300px] h-[370px] -translate-x-[110%] md:-translate-x-[155%] lg:-translate-x-[170%] scale-[0.78] opacity-0 lg:opacity-40 pointer-events-none"
-                    : "z-10 w-[75%] max-w-[300px] h-[370px] translate-x-[110%] md:translate-x-[155%] lg:translate-x-[170%] scale-[0.78] opacity-0 lg:opacity-40 pointer-events-none"
+                    ? "z-10 w-[75%] max-w-[300px] h-[330px] -translate-x-[110%] md:-translate-x-[155%] lg:-translate-x-[170%] scale-[0.78] opacity-0 lg:opacity-40 pointer-events-none"
+                    : "z-10 w-[75%] max-w-[300px] h-[330px] translate-x-[110%] md:translate-x-[155%] lg:translate-x-[170%] scale-[0.78] opacity-0 lg:opacity-40 pointer-events-none"
                 } bg-gradient-to-b ${service.theme.bgGradient}`}
               >
                 <div>
@@ -274,16 +274,18 @@ export const TailoredSoftware: React.FC = () => {
                   </h3>
 
                   {/* Description */}
-                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-5 min-h-[46px]">
+                  <p className="text-slate-600 text-xs sm:text-sm leading-relaxed mb-4 min-h-[46px]">
                     {service.description}
                   </p>
 
                   {/* Tags Row */}
-                  <div className="flex flex-wrap gap-1.5 mb-4">
-                    {service.tags.map((tag) => (
+                  <div className="flex flex-wrap gap-1.5">
+                    {service.tags.map((tag, tagIndex) => (
                       <span
                         key={tag}
-                        className={`px-2.5 py-1 text-[11px] font-medium rounded-full ${service.theme.pillBg} ${service.theme.pillColor}`}
+                        className={`px-2.5 py-1 text-[11px] font-medium rounded-full ${service.theme.pillBg} ${service.theme.pillColor} ${
+                          tagIndex === 2 ? "hidden sm:inline-block" : ""
+                        }`}
                       >
                         {tag}
                       </span>
@@ -292,7 +294,7 @@ export const TailoredSoftware: React.FC = () => {
                 </div>
 
                 {/* Bottom CTA Button */}
-                <div className="pt-2">
+                <div className="pt-4">
                   <a
                     href="#contact"
                     className="w-full bg-white hover:bg-slate-50 text-slate-900 border border-slate-200/80 px-5 py-3 rounded-full flex items-center justify-between shadow-sm hover:shadow-md transition-all duration-200 group"
