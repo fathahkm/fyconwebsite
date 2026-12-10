@@ -134,7 +134,7 @@ export const HowWeWork: React.FC = () => {
           </span>
           <h2
             className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 mt-2"
-            style={{ fontFamily: "var(--font-jarkanda), Playfair Display, Georgia, serif" }}
+            style={{ fontFamily: "var(--font-jarkanda), 'General Sans', sans-serif" }}
           >
             How We <span className="text-emerald-900">Work</span>
           </h2>
@@ -259,7 +259,7 @@ const StepCard: React.FC<{ step: ProcessStep }> = ({ step }) => {
         {/* Title */}
         <h3
           className="text-xl font-bold text-slate-900 mb-3 tracking-tight"
-          style={{ fontFamily: "var(--font-jarkanda), Playfair Display, Georgia, serif" }}
+          style={{ fontFamily: "var(--font-jarkanda), 'General Sans', sans-serif" }}
         >
           {step.title}
         </h3>

@@ -1,11 +1,12 @@
-@import url('https://fonts.googleapis.com/css2?family=Acme&family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Acme&family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://api.fontshare.com/v2/css?f[]=general-sans@400,500,600,700&display=swap');
 
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
 
 :root {
-  --font-jarkanda: 'Playfair Display', serif;
+  --font-jarkanda: 'General Sans', sans-serif;
   --font-inter: 'Inter', sans-serif;
   --font-acme: 'Acme', sans-serif;
 }

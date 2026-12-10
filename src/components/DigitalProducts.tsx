@@ -60,7 +60,7 @@ export const DigitalProducts: React.FC = () => {
           </span>
           <h2
             className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 mt-2"
-            style={{ fontFamily: "var(--font-jarkanda), Playfair Display, Georgia, serif" }}
+            style={{ fontFamily: "var(--font-jarkanda), 'General Sans', sans-serif" }}
           >
             Software made for <span className="text-emerald-900">specific needs.</span>
           </h2>
@@ -87,7 +87,7 @@ export const DigitalProducts: React.FC = () => {
                 {/* Product Name */}
                 <h3
                   className="text-xl font-bold text-slate-900 mb-2 tracking-tight"
-                  style={{ fontFamily: "var(--font-jarkanda), Playfair Display, Georgia, serif" }}
+                  style={{ fontFamily: "var(--font-jarkanda), 'General Sans', sans-serif" }}
                 >
                   {product.name}
                 </h3>

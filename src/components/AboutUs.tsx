@@ -18,7 +18,7 @@ export const AboutUs: React.FC = () => {
           </span>
           <h2
             className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 mt-2 max-w-3xl leading-[1.16]"
-            style={{ fontFamily: "var(--font-jarkanda), Playfair Display, Georgia, serif" }}
+            style={{ fontFamily: "var(--font-jarkanda), 'General Sans', sans-serif" }}
           >
             Software engineered around <br className="hidden sm:inline" />
             <span className="text-emerald-900">the exact way you operate.</span>
@@ -39,7 +39,7 @@ export const AboutUs: React.FC = () => {
 
               <h3
                 className="text-2xl sm:text-3xl font-bold text-slate-900 tracking-tight leading-snug"
-                style={{ fontFamily: "var(--font-jarkanda), Playfair Display, Georgia, serif" }}
+                style={{ fontFamily: "var(--font-jarkanda), 'General Sans', sans-serif" }}
               >
                 We believe your software should adapt to you — not the other way around.
               </h3>

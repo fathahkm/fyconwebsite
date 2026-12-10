@@ -18,7 +18,7 @@ export default function NotFound() {
         </span>
         <h1
           className="text-4xl sm:text-5xl font-bold tracking-tight text-slate-900 mb-4"
-          style={{ fontFamily: "var(--font-jarkanda), Playfair Display, Georgia, serif" }}
+          style={{ fontFamily: "var(--font-jarkanda), 'General Sans', sans-serif" }}
         >
           Lost in cyberspace?
         </h1>

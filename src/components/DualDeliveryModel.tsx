@@ -16,7 +16,7 @@ export const DualDeliveryModel: React.FC = () => {
           </span>
           <h2
             className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 mt-2"
-            style={{ fontFamily: "var(--font-jarkanda), Playfair Display, Georgia, serif" }}
+            style={{ fontFamily: "var(--font-jarkanda), 'General Sans', sans-serif" }}
           >
             Two ways to  <span className="text-emerald-900"> get started</span>
           </h2>
@@ -37,7 +37,7 @@ export const DualDeliveryModel: React.FC = () => {
               
               <h3
                 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-3 mb-3"
-                style={{ fontFamily: "var(--font-jarkanda), Playfair Display, Georgia, serif" }}
+                style={{ fontFamily: "var(--font-jarkanda), 'General Sans', sans-serif" }}
               >
                 Digital Products
               </h3>
@@ -105,7 +105,7 @@ export const DualDeliveryModel: React.FC = () => {
               
               <h3
                 className="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900 mt-3 mb-3"
-                style={{ fontFamily: "var(--font-jarkanda), Playfair Display, Georgia, serif" }}
+                style={{ fontFamily: "var(--font-jarkanda), 'General Sans', sans-serif" }}
               >
                 Custom Solutions
               </h3>

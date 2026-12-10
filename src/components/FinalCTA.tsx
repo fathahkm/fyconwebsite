@@ -25,7 +25,7 @@ export const FinalCTA: React.FC = () => {
 
               <h2
                 className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 leading-[1.15]"
-                style={{ fontFamily: "var(--font-jarkanda), Playfair Display, Georgia, serif" }}
+                style={{ fontFamily: "var(--font-jarkanda), 'General Sans', sans-serif" }}
               >
                 Have an idea or a <br className="hidden sm:inline" />
                 <span className="text-emerald-900">requirement?</span>
