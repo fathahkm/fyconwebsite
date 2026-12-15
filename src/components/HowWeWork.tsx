@@ -40,11 +40,11 @@ export const HowWeWork: React.FC = () => {
   const [activeStep, setActiveStep] = useState<string>("02");
 
   return (
-    <section className="py-24 md:py-32 lg:py-24 bg-white border-t lg:border-t-0 border-slate-200/70">
+    <section className="relative py-14 md:py-28 lg:py-24 rounded-t-[28px] lg:rounded-none border-t border-b-0 border-x-0 border-slate-200/60 lg:border-0 shadow-[0_-10px_28px_-14px_rgba(15,23,42,0.08)] lg:shadow-none bg-white">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         
         {/* Centered Minimal Editorial Header */}
-        <div className="mb-14 sm:mb-16 md:mb-24 space-y-3.5 text-center flex flex-col items-center">
+        <div className="mb-10 sm:mb-16 md:mb-24 space-y-3.5 text-center flex flex-col items-center">
           <span className="text-xs font-mono font-semibold tracking-[0.22em] text-[#055144] uppercase">
             Process
           </span>

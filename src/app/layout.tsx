@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { ScrollToTop } from "@/components/ScrollToTop";
+import { Preloader } from "@/components/Preloader";
+import { FloatingWhatsApp } from "@/components/FloatingWhatsApp";
 
 export const metadata: Metadata = {
   title: "Fycon — Independent Software Brand",
@@ -24,8 +25,9 @@ export default function RootLayout({
   return (
     <html lang="en" className="scroll-smooth">
       <body className="bg-white text-[#0F172A] antialiased selection:bg-emerald-100 selection:text-emerald-900">
+        <Preloader />
         {children}
-        <ScrollToTop />
+        <FloatingWhatsApp />
       </body>
     </html>
   );

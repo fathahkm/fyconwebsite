@@ -162,7 +162,7 @@ export const AboutUs: React.FC = () => {
   return (
     <section
       ref={sectionRef}
-      className="py-20 sm:py-32 lg:py-24 bg-white border-t lg:border-t-0 border-slate-200/70 min-h-[78vh] sm:min-h-0 flex flex-col justify-center"
+      className="relative py-14 sm:py-24 lg:py-24 rounded-t-[28px] lg:rounded-none border-t border-b-0 border-x-0 border-slate-200/60 lg:border-0 shadow-[0_-10px_28px_-14px_rgba(15,23,42,0.08)] lg:shadow-none bg-white flex flex-col justify-center"
     >
       <div className="max-w-5xl mx-auto px-4 sm:px-8 w-full">
         

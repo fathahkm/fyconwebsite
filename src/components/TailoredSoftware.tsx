@@ -95,11 +95,11 @@ export const TailoredSoftware: React.FC = () => {
 
   return (
     <section
-      className="py-20 md:py-24 lg:py-16 xl:py-20 bg-white border-t lg:border-t-0 border-slate-200/70 overflow-hidden"
+      className="relative py-14 md:py-24 lg:py-16 xl:py-20 rounded-t-[28px] lg:rounded-none border-t border-b-0 border-x-0 border-slate-200/60 lg:border-0 shadow-[0_-10px_28px_-14px_rgba(15,23,42,0.08)] lg:shadow-none bg-white overflow-hidden"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         {/* Section Header */}
-        <div className="text-center flex flex-col items-center space-y-3.5 mb-12 md:mb-14 lg:mb-10 xl:mb-12">
+        <div className="text-center flex flex-col items-center space-y-3.5 mb-10 md:mb-14 lg:mb-10 xl:mb-12">
           <span className="text-xs font-mono font-semibold tracking-[0.22em] text-[#055144] uppercase">
             Services
           </span>
