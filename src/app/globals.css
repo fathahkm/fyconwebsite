@@ -11,6 +11,11 @@
   --font-acme: 'Acme', sans-serif;
 }
 
+html,
+body {
+  overscroll-behavior-y: none;
+}
+
 body {
   background-color: #FFFFFF;
   color: #0F172A;

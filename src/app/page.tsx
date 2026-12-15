@@ -46,7 +46,7 @@ export default function Home() {
       </div>
 
       {/* Section 5: Contact CTA + Footer (Final card sliding over Process on desktop) */}
-      <div id="contact" className="relative lg:z-50 bg-white lg:rounded-t-[32px] lg:shadow-[0_-24px_60px_-15px_rgba(15,23,42,0.14)] lg:overflow-hidden">
+      <div id="contact" className="relative lg:z-50 bg-[#03332B] lg:bg-[linear-gradient(to_bottom,#FFFFFF_160px,#03332B_160px)] lg:rounded-t-[32px] lg:shadow-[0_-24px_60px_-15px_rgba(15,23,42,0.14)] lg:overflow-hidden">
         <FinalCTA />
         <Footer />
       </div>
