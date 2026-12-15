@@ -44,7 +44,7 @@ export const HowWeWork: React.FC = () => {
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         
         {/* Centered Minimal Editorial Header */}
-        <div className="mb-16 md:mb-24 space-y-3.5 text-center flex flex-col items-center">
+        <div className="mb-14 sm:mb-16 md:mb-24 space-y-3.5 text-center flex flex-col items-center">
           <span className="text-xs font-mono font-semibold tracking-[0.22em] text-[#055144] uppercase">
             Process
           </span>
@@ -57,8 +57,53 @@ export const HowWeWork: React.FC = () => {
           </h2>
         </div>
 
-        {/* 5-Column Minimalist Clipped-Numeral Row */}
-        <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-12 md:gap-x-8 lg:gap-x-10">
+        {/* =========================================================================
+            1. MOBILE (< sm): VERTICAL STICKY STACKING CARDS ON SCROLL
+            ========================================================================= */}
+        <div className="sm:hidden max-w-md mx-auto pb-8">
+          {STEPS.map((step, index) => {
+            const isLast = index === STEPS.length - 1;
+
+            return (
+              <div
+                key={step.number}
+                className={`sticky ${!isLast ? "pb-6" : "pb-0"}`}
+                style={{
+                  top: `calc(5.25rem + ${index * 16}px)`,
+                  zIndex: index + 10,
+                }}
+              >
+                <div className="bg-white rounded-3xl p-6 border border-slate-200/90 shadow-[0_14px_34px_-12px_rgba(5,81,68,0.16)] flex flex-col justify-between min-h-[195px]">
+                  <div className="mb-4">
+                    <span
+                      className="text-3xl font-extrabold tracking-tighter text-[#055144] leading-none"
+                      style={{ fontFamily: "var(--font-jarkanda), 'General Sans', sans-serif" }}
+                    >
+                      {step.number}
+                    </span>
+                  </div>
+
+                  <div>
+                    <h3
+                      className="text-xl font-bold tracking-tight text-slate-900 mb-2"
+                      style={{ fontFamily: "var(--font-jarkanda), 'General Sans', sans-serif" }}
+                    >
+                      {step.title}
+                    </h3>
+                    <p className="text-sm text-slate-600 leading-relaxed">
+                      {step.description}
+                    </p>
+                  </div>
+                </div>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* =========================================================================
+            2. TABLET & DESKTOP (sm+): 5-COLUMN CLIPPED-NUMERAL ROW
+            ========================================================================= */}
+        <div className="hidden sm:grid sm:grid-cols-3 lg:grid-cols-5 gap-x-6 gap-y-12 md:gap-x-8 lg:gap-x-10">
           {STEPS.map((step) => {
             const isActive = activeStep === step.number;
 
@@ -70,9 +115,9 @@ export const HowWeWork: React.FC = () => {
                 className="group cursor-pointer text-center flex flex-col items-center select-none"
               >
                 {/* Giant Bottom-Clipped Numeral */}
-                <div className="h-[52px] sm:h-[62px] lg:h-[82px] xl:h-[92px] overflow-hidden flex items-start justify-center mb-4 lg:mb-6">
+                <div className="h-[62px] lg:h-[82px] xl:h-[92px] overflow-hidden flex items-start justify-center mb-4 lg:mb-6">
                   <span
-                    className={`text-[68px] sm:text-[80px] lg:text-[104px] xl:text-[118px] font-extrabold leading-[0.88] tracking-tighter transition-colors duration-300 ${
+                    className={`text-[80px] lg:text-[104px] xl:text-[118px] font-extrabold leading-[0.88] tracking-tighter transition-colors duration-300 ${
                       isActive
                         ? "text-[#055144]"
                         : "text-slate-200 group-hover:text-slate-300"
@@ -85,7 +130,7 @@ export const HowWeWork: React.FC = () => {
 
                 {/* Step Title */}
                 <h3
-                  className={`text-sm sm:text-base lg:text-xl font-bold tracking-tight mb-2 lg:mb-3 transition-colors duration-200 ${
+                  className={`text-base lg:text-xl font-bold tracking-tight mb-2 lg:mb-3 transition-colors duration-200 ${
                     isActive ? "text-slate-900" : "text-slate-800"
                   }`}
                   style={{ fontFamily: "var(--font-jarkanda), 'General Sans', sans-serif" }}

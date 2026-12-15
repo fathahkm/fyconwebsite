@@ -7,19 +7,224 @@ import { ArrowUpRight, MessageCircle, Mail, Phone, Instagram } from "lucide-reac
 
 export const Footer: React.FC = () => {
   return (
-    <footer className="bg-[#03332B] text-slate-300 pt-10 sm:pt-12 pb-10 relative overflow-hidden">
+    <footer className="bg-[#03332B] text-slate-300 pt-8 md:pt-12 pb-8 md:pb-10 relative overflow-hidden">
       
       {/* Large Subtle FYCON Background Watermark */}
-      <div className="absolute inset-0 flex items-center justify-center pointer-events-none overflow-hidden -z-0">
+      <div className="absolute inset-0 flex items-end md:items-center justify-center pointer-events-none overflow-hidden -z-0">
         <span
-          className="text-[140px] sm:text-[220px] lg:text-[320px] font-black text-white/[0.03] tracking-widest uppercase select-none leading-none"
+          className="text-[110px] sm:text-[220px] lg:text-[320px] font-black text-white/[0.03] tracking-widest uppercase select-none leading-[0.8] md:leading-none"
           style={{ fontFamily: "var(--font-acme), Acme, sans-serif" }}
         >
           FYCON
         </span>
       </div>
 
-      <div className="max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
+      {/* =========================================================================
+          1. MOBILE FOOTER (< md): CLEAN STUDIO LAYOUT
+          ========================================================================= */}
+      <div className="md:hidden max-w-md mx-auto px-5 relative z-10 space-y-7">
+        
+        {/* Brand Row + Social Icons */}
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-xl bg-white overflow-hidden p-0.5 border border-white/20 shadow-sm">
+              <Image
+                src="/favicon_io/apple-touch-icon.png"
+                alt="fycon logo"
+                width={32}
+                height={32}
+                className="w-full h-full object-contain"
+              />
+            </div>
+            <span
+              className="text-xl font-bold tracking-tight text-white"
+              style={{ fontFamily: "var(--font-acme), Acme, sans-serif" }}
+            >
+              fycon
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <a
+              href="https://www.instagram.com/fycon.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-9 h-9 rounded-full bg-white/10 active:bg-white/20 text-white flex items-center justify-center border border-white/10 transition-colors"
+              aria-label="Instagram (@fycon.in)"
+            >
+              <Instagram className="w-4 h-4" />
+            </a>
+            <a
+              href="mailto:hellofycon@gmail.com"
+              className="w-9 h-9 rounded-full bg-white/10 active:bg-white/20 text-white flex items-center justify-center border border-white/10 transition-colors"
+              aria-label="Email Fycon"
+            >
+              <Mail className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+
+        {/* Clean 2-Column Navigation */}
+        <div className="grid grid-cols-2 gap-6 py-6 border-y border-white/10">
+          <div className="space-y-3">
+            <h4 className="text-[10px] font-mono font-semibold tracking-[0.2em] text-emerald-300 uppercase">
+              NAVIGATION
+            </h4>
+            <ul className="space-y-2.5 text-sm text-slate-200/90">
+              <li>
+                <Link href="/" className="hover:text-white transition-colors">
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link href="/#about" className="hover:text-white transition-colors">
+                  About Us
+                </Link>
+              </li>
+              <li>
+                <Link href="/#services" className="hover:text-white transition-colors">
+                  Services
+                </Link>
+              </li>
+              <li>
+                <Link href="/#process" className="hover:text-white transition-colors">
+                  How We Work
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="space-y-3">
+            <h4 className="text-[10px] font-mono font-semibold tracking-[0.2em] text-emerald-300 uppercase">
+              LEGAL
+            </h4>
+            <ul className="space-y-2.5 text-sm text-slate-200/90">
+              <li>
+                <Link href="/privacy-policy" className="hover:text-white transition-colors">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms-and-conditions" className="hover:text-white transition-colors">
+                  Terms &amp; Conditions
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom Copyright */}
+        <div className="text-center text-xs text-slate-400">
+          © 2026 Fycon. All rights reserved.
+        </div>
+
+      </div>
+
+      {/* =========================================================================
+          2. DESKTOP FOOTER (md+): PRESERVED 4-COLUMN GRID
+          ========================================================================= */}
+      <div className="hidden md:block max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
+        
+        {/* Brand Row + Social Icons */}
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2.5">
+            <div className="w-8 h-8 rounded-xl bg-white overflow-hidden p-0.5 border border-white/20 shadow-sm">
+              <Image
+                src="/favicon_io/apple-touch-icon.png"
+                alt="fycon logo"
+                width={32}
+                height={32}
+                className="w-full h-full object-contain"
+              />
+            </div>
+            <span
+              className="text-xl font-bold tracking-tight text-white"
+              style={{ fontFamily: "var(--font-acme), Acme, sans-serif" }}
+            >
+              fycon
+            </span>
+          </div>
+
+          <div className="flex items-center gap-2">
+            <a
+              href="https://www.instagram.com/fycon.in/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="w-9 h-9 rounded-full bg-white/10 active:bg-white/20 text-white flex items-center justify-center border border-white/10 transition-colors"
+              aria-label="Instagram (@fycon.in)"
+            >
+              <Instagram className="w-4 h-4" />
+            </a>
+            <a
+              href="mailto:hellofycon@gmail.com"
+              className="w-9 h-9 rounded-full bg-white/10 active:bg-white/20 text-white flex items-center justify-center border border-white/10 transition-colors"
+              aria-label="Email Fycon"
+            >
+              <Mail className="w-4 h-4" />
+            </a>
+          </div>
+        </div>
+
+        {/* Clean 2-Column Navigation */}
+        <div className="grid grid-cols-2 gap-6 py-6 border-y border-white/10">
+          <div className="space-y-3">
+            <h4 className="text-[10px] font-mono font-semibold tracking-[0.2em] text-emerald-300 uppercase">
+              NAVIGATION
+            </h4>
+            <ul className="space-y-2.5 text-sm text-slate-200/90">
+              <li>
+                <Link href="/" className="hover:text-white transition-colors">
+                  Home
+                </Link>
+              </li>
+              <li>
+                <Link href="/#about" className="hover:text-white transition-colors">
+                  About Us
+                </Link>
+              </li>
+              <li>
+                <Link href="/#services" className="hover:text-white transition-colors">
+                  Services
+                </Link>
+              </li>
+              <li>
+                <Link href="/#process" className="hover:text-white transition-colors">
+                  How We Work
+                </Link>
+              </li>
+            </ul>
+          </div>
+
+          <div className="space-y-3">
+            <h4 className="text-[10px] font-mono font-semibold tracking-[0.2em] text-emerald-300 uppercase">
+              LEGAL
+            </h4>
+            <ul className="space-y-2.5 text-sm text-slate-200/90">
+              <li>
+                <Link href="/privacy-policy" className="hover:text-white transition-colors">
+                  Privacy Policy
+                </Link>
+              </li>
+              <li>
+                <Link href="/terms-and-conditions" className="hover:text-white transition-colors">
+                  Terms &amp; Conditions
+                </Link>
+              </li>
+            </ul>
+          </div>
+        </div>
+
+        {/* Bottom Copyright */}
+        <div className="text-center text-xs text-slate-400">
+          © 2026 Fycon. All rights reserved.
+        </div>
+
+      </div>
+
+      {/* =========================================================================
+          2. DESKTOP FOOTER (md+): PRESERVED 4-COLUMN GRID
+          ========================================================================= */}
+      <div className="hidden md:block max-w-7xl mx-auto px-6 sm:px-8 relative z-10">
         
         {/* Footer Top Grid */}
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-12 pb-16 border-b border-white/10">
@@ -164,7 +369,7 @@ export const Footer: React.FC = () => {
                 </li>
                 <li>
                   <Link href="/terms-and-conditions" className="hover:text-white transition-colors">
-                    Terms & Conditions
+                    Terms &amp; Conditions
                   </Link>
                 </li>
               </ul>
@@ -172,7 +377,7 @@ export const Footer: React.FC = () => {
 
           </div>
 
-          {/* Col 3: Direct Contact Card (Replaces mock newsletter form) */}
+          {/* Col 3: Direct Contact Card */}
           <div className="lg:col-span-3 space-y-4">
             <h4 className="text-sm font-bold text-white">Direct Contact</h4>
             <p className="text-xs text-slate-300/80 leading-relaxed">
@@ -211,7 +416,7 @@ export const Footer: React.FC = () => {
               Privacy Policy
             </Link>
             <Link href="/terms-and-conditions" className="hover:text-white transition-colors">
-              Terms & Conditions
+              Terms &amp; Conditions
             </Link>
           </div>
         </div>

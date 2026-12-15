@@ -129,63 +129,68 @@ export const Hero: React.FC = () => {
       </section>
 
       {/* =========================================================================
-          2. MOBILE HERO VIEW (< lg screens, matching Figma frame 1:2 exactly)
+          2. MOBILE HERO VIEW (< lg screens, Swiss Big-Type Poster Layout)
           ========================================================================= */}
-      <section className="block lg:hidden relative pt-24 sm:pt-28 pb-0 overflow-hidden bg-white h-[100dvh] max-h-[100dvh] flex flex-col justify-between">
+      <section className="block lg:hidden relative pt-28 sm:pt-32 pb-0 px-5 overflow-hidden bg-white h-[100dvh] max-h-[100dvh] flex flex-col justify-between text-center">
         
-        {/* Soft Background Radial Light */}
-        <div className="absolute top-1/4 left-1/2 -translate-x-1/2 w-80 h-80 bg-emerald-100/25 rounded-full blur-3xl pointer-events-none -z-10" />
+        {/* Subtle Full-Bleed Custom Architectural Background */}
+        <div className="absolute inset-0 pointer-events-none select-none z-0 overflow-hidden">
+          <Image
+            src="/mobile-hero-bg.jpg"
+            alt=""
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover object-center opacity-[0.24]"
+          />
+          <div className="absolute inset-0 bg-gradient-to-b from-white/55 via-white/35 to-white/60" />
+        </div>
 
-        {/* Top Centered Content Block (Moved down gently with larger typography to balance negative space) */}
-        <div className="max-w-md mx-auto px-5 w-full flex flex-col items-center text-center shrink-0 pt-6 sm:pt-8">
-          
-          {/* Main Title: Bold presence with top padding and increased font size */}
+        {/* Upper Monumental Display Type */}
+        <div className="relative z-10 pt-2 sm:pt-4">
           <h1
-            className="text-[82px] sm:text-9xl font-black tracking-tight text-[#055144] uppercase leading-none pt-2 sm:pt-3"
-            style={{ fontFamily: "var(--font-acme), Acme, sans-serif" }}
+            className="text-[22vw] sm:text-[116px] font-normal uppercase tracking-[-0.01em] text-[#055144] leading-[0.92]"
+            style={{ fontFamily: "'Anton', var(--font-jarkanda), sans-serif" }}
           >
-            FYCON
+            Software
+            <br />
+            Built
+            <br />
+            For You.
           </h1>
+        </div>
 
-          {/* Subtitle Description */}
-          <p className="text-slate-700 text-sm sm:text-base leading-relaxed max-w-[325px] sm:max-w-sm mx-auto mt-4 mb-5 font-normal">
+        {/* Center Quiet Editorial Band */}
+        <div className="relative z-10 my-auto py-4 flex flex-col items-center justify-center space-y-3.5">
+          <span className="text-xs sm:text-sm font-bold tracking-[0.18em] text-slate-900 uppercase">
+            fycon.in
+          </span>
+
+          <p className="text-slate-600 text-sm sm:text-base leading-[1.55] max-w-[32ch] mx-auto text-center text-balance font-normal">
             We build practical and reliable digital solutions for businesses and individuals, from websites to custom software.
           </p>
 
-          {/* Figma Action Buttons: "Get Started →" and "Our Work" */}
-          <div className="flex items-center justify-center gap-3 w-full">
-            {/* Primary Button */}
+          <div className="pt-1">
             <Link
               href="/#contact"
-              className="inline-flex items-center justify-center gap-2 bg-[#055144] hover:bg-[#076858] text-white text-sm font-semibold px-6 py-3 rounded-full shadow-md hover:shadow-lg transition-all duration-200 active:scale-95"
+              className="group inline-flex items-center gap-2.5 bg-[#055144] hover:bg-[#076858] text-white text-xs sm:text-sm font-semibold pl-5 pr-2 py-2 rounded-full shadow-sm hover:shadow-md transition-all duration-200 active:scale-95"
             >
               <span>Get Started</span>
-              <ArrowRight className="w-4 h-4" />
-            </Link>
-
-            {/* Secondary Button from Figma */}
-            <Link
-              href="/#services"
-              className="inline-flex items-center justify-center bg-white hover:bg-slate-50 text-[#055144] border border-[#055144] text-sm font-semibold px-6 py-3 rounded-full transition-all duration-200 active:scale-95"
-            >
-              <span>Our Work</span>
+              <span className="w-7 h-7 rounded-full bg-white text-[#055144] flex items-center justify-center transition-transform group-hover:translate-x-0.5">
+                <ArrowRight className="w-3.5 h-3.5" />
+              </span>
             </Link>
           </div>
-
         </div>
 
-        {/* Bottom Hero Illustration Graphic (Optimized width to reveal end parts with no edge clipping) */}
-        <div className="relative w-full flex-1 flex items-end justify-center overflow-hidden mt-3 sm:mt-4 px-2">
-          <div className="relative w-full h-full flex items-end justify-center">
-            <Image
-              src="/figma-mobile-hero-illustration.png"
-              alt="Fycon mobile hero illustration with laptop dashboard and digital services"
-              fill
-              priority
-              sizes="100vw"
-              className="object-contain object-bottom select-none pointer-events-none drop-shadow-sm scale-[1.08]"
-            />
-          </div>
+        {/* Bottom Monumental FYCON Wordmark Anchor */}
+        <div className="relative z-10 pointer-events-none select-none overflow-hidden -mx-5 pt-1">
+          <span
+            className="block text-[27vw] sm:text-[150px] font-black uppercase tracking-[-0.03em] text-[#055144] leading-[0.74] translate-y-[6%]"
+            style={{ fontFamily: "var(--font-acme), Acme, sans-serif" }}
+          >
+            FYCON
+          </span>
         </div>
 
       </section>

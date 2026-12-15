@@ -19,8 +19,8 @@ export const Navbar: React.FC = () => {
 
   return (
     <header
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-4 sm:py-5 ${
-        scrolled ? "bg-white/80 backdrop-blur-md border-b border-emerald-950/5 shadow-xs" : "bg-transparent"
+      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 py-3.5 sm:py-5 ${
+        scrolled ? "bg-white/85 backdrop-blur-md border-b border-emerald-950/5 shadow-xs" : "bg-transparent"
       }`}
     >
       <div className="max-w-7xl mx-auto px-5 sm:px-8 flex items-center justify-between">
@@ -77,10 +77,10 @@ export const Navbar: React.FC = () => {
         {/* Mobile menu toggle */}
         <button
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          className="md:hidden p-2 rounded-xl text-slate-700 hover:bg-emerald-950/5 focus:outline-none transition-colors"
+          className="md:hidden w-10 h-10 flex items-center justify-center rounded-full bg-slate-100/80 hover:bg-slate-200/70 text-[#055144] focus:outline-none transition-colors active:scale-95"
           aria-label="Toggle Navigation Menu"
         >
-          {mobileMenuOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
         </button>
       </div>
 
