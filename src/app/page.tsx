@@ -15,8 +15,8 @@ export default function Home() {
     <main className="min-h-screen bg-white text-[#0F172A] selection:bg-emerald-100 selection:text-emerald-900">
       <Navbar />
       <Hero />
+      <AboutUs />
       {/* Sections preserved for future activation */}
-      {/* <AboutUs /> */}
       {/* <DualDeliveryModel /> */}
       {/* <DigitalProducts /> */}
       <TailoredSoftware />

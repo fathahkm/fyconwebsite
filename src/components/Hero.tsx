@@ -20,7 +20,7 @@ export const Hero: React.FC = () => {
         {/* Giant FYCON Background Typography */}
         <div className="absolute top-[10vh] xl:top-[8vh] left-0 right-0 flex items-center justify-center pointer-events-none select-none z-0 overflow-hidden">
           <span
-            className="text-[270px] xl:text-[310px] font-black tracking-tight text-[#345C49] uppercase leading-none text-center opacity-95 transition-all"
+            className="text-[270px] xl:text-[310px] font-black tracking-tight text-[#055144] uppercase leading-none text-center opacity-95 transition-all"
             style={{ fontFamily: "var(--font-acme), Acme, sans-serif" }}
           >
             FYCON
@@ -46,7 +46,7 @@ export const Hero: React.FC = () => {
                 {/* Circular Action Badge */}
                 <a
                   href="#process"
-                  className="w-20 h-20 xl:w-22 xl:h-22 rounded-full bg-[#3D6955] hover:bg-[#325746] text-white flex items-center justify-center text-center font-medium text-xs shadow-md hover:scale-105 active:scale-95 transition-all duration-300"
+                  className="w-20 h-20 xl:w-22 xl:h-22 rounded-full bg-[#055144] hover:bg-[#076858] text-white flex items-center justify-center text-center font-medium text-xs shadow-md hover:scale-105 active:scale-95 transition-all duration-300"
                 >
                   <span>How it works?</span>
                 </a>
@@ -58,7 +58,7 @@ export const Hero: React.FC = () => {
 
                 {/* Dotted Trail Indicator */}
                 <div className="flex items-center gap-1.5 pt-0.5 text-slate-400">
-                  <span className="w-1.5 h-1.5 rounded-full bg-emerald-800" />
+                  <span className="w-1.5 h-1.5 rounded-full bg-[#055144]" />
                   <span className="w-1.5 h-1.5 rounded-full bg-slate-400" />
                   <span className="w-1.5 h-1.5 rounded-full bg-slate-300" />
                   <span className="w-1.5 h-1.5 rounded-full bg-slate-300" />
@@ -141,7 +141,7 @@ export const Hero: React.FC = () => {
           
           {/* Main Title: Bold presence with top padding and increased font size */}
           <h1
-            className="text-[82px] sm:text-9xl font-black tracking-tight text-[#064E3B] uppercase leading-none pt-2 sm:pt-3"
+            className="text-[82px] sm:text-9xl font-black tracking-tight text-[#055144] uppercase leading-none pt-2 sm:pt-3"
             style={{ fontFamily: "var(--font-acme), Acme, sans-serif" }}
           >
             FYCON
@@ -157,7 +157,7 @@ export const Hero: React.FC = () => {
             {/* Primary Button */}
             <Link
               href="/#contact"
-              className="inline-flex items-center justify-center gap-2 bg-[#064E3B] hover:bg-[#065F46] text-white text-sm font-semibold px-6 py-3 rounded-full shadow-md hover:shadow-lg transition-all duration-200 active:scale-95"
+              className="inline-flex items-center justify-center gap-2 bg-[#055144] hover:bg-[#076858] text-white text-sm font-semibold px-6 py-3 rounded-full shadow-md hover:shadow-lg transition-all duration-200 active:scale-95"
             >
               <span>Get Started</span>
               <ArrowRight className="w-4 h-4" />
@@ -166,7 +166,7 @@ export const Hero: React.FC = () => {
             {/* Secondary Button from Figma */}
             <Link
               href="/#services"
-              className="inline-flex items-center justify-center bg-white hover:bg-slate-50 text-[#064E3B] border border-[#064E3B] text-sm font-semibold px-6 py-3 rounded-full transition-all duration-200 active:scale-95"
+              className="inline-flex items-center justify-center bg-white hover:bg-slate-50 text-[#055144] border border-[#055144] text-sm font-semibold px-6 py-3 rounded-full transition-all duration-200 active:scale-95"
             >
               <span>Our Work</span>
             </Link>

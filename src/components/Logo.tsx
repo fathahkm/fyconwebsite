@@ -23,7 +23,7 @@ export const Logo: React.FC<LogoProps> = ({ className = "", showWordmark = true 
 
       {showWordmark && (
         <span
-          className="text-2xl font-bold tracking-tight text-emerald-950"
+          className="text-2xl font-bold tracking-tight text-[#055144]"
           style={{ fontFamily: "var(--font-acme), Acme, sans-serif" }}
         >
           fycon
