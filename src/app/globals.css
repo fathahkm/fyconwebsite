@@ -15,7 +15,7 @@ body {
   background-color: #FFFFFF;
   color: #0F172A;
   font-family: var(--font-inter);
-  overflow-x: hidden;
+  overflow-x: clip;
 }
 
 /* Smooth micro-interactions and transitions */

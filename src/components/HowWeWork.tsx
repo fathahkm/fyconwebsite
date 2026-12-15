@@ -40,17 +40,17 @@ export const HowWeWork: React.FC = () => {
   const [activeStep, setActiveStep] = useState<string>("02");
 
   return (
-    <section id="process" className="py-24 md:py-32 bg-white border-t border-slate-200/70">
+    <section className="py-24 md:py-32 lg:py-24 bg-white border-t lg:border-t-0 border-slate-200/70">
       <div className="max-w-7xl mx-auto px-6 sm:px-8">
         
         {/* Centered Minimal Editorial Header */}
-        <div className="mb-16 md:mb-24 space-y-4 text-center flex flex-col items-center">
-          <div className="text-xs font-medium text-slate-400 tracking-wide">
+        <div className="mb-16 md:mb-24 space-y-3.5 text-center flex flex-col items-center">
+          <span className="text-xs font-mono font-semibold tracking-[0.22em] text-[#055144] uppercase">
             Process
-          </div>
-          <div className="w-6 h-[1.5px] bg-slate-400" />
+          </span>
+          <span className="w-8 h-[1.5px] bg-[#055144]/40" />
           <h2
-            className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-slate-900 leading-[1.08]"
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 leading-[1.1]"
             style={{ fontFamily: "var(--font-jarkanda), 'General Sans', sans-serif" }}
           >
             How we work

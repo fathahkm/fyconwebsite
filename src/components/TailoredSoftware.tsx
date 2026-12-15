@@ -67,17 +67,17 @@ const CardMark: React.FC = () => (
 export const TailoredSoftware: React.FC = () => {
   return (
     <section
-      id="services"
-      className="py-20 md:py-28 bg-white border-t border-slate-200/70 overflow-hidden"
+      className="py-20 md:py-24 lg:py-16 xl:py-20 bg-white border-t lg:border-t-0 border-slate-200/70 overflow-hidden"
     >
       <div className="max-w-6xl mx-auto px-5 sm:px-8">
         {/* Section Header */}
-        <div className="text-center mb-14 md:mb-20">
-          <span className="text-[11px] font-mono font-semibold tracking-[0.2em] text-[#055144] uppercase">
-            01 / CAPABILITIES
+        <div className="text-center flex flex-col items-center space-y-3.5 mb-12 md:mb-14 lg:mb-10 xl:mb-12">
+          <span className="text-xs font-mono font-semibold tracking-[0.22em] text-[#055144] uppercase">
+            Services
           </span>
+          <span className="w-8 h-[1.5px] bg-[#055144]/40" />
           <h2
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 mt-2.5"
+            className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-slate-900 leading-[1.1]"
             style={{ fontFamily: "var(--font-jarkanda), 'General Sans', sans-serif" }}
           >
             What we build
@@ -87,7 +87,7 @@ export const TailoredSoftware: React.FC = () => {
         {/* =========================================================================
             1. DESKTOP (lg+): TWO ROWS OF 3 GENTLY FANNED MINIMALIST CARDS
             ========================================================================= */}
-        <div className="hidden lg:grid lg:grid-cols-3 gap-x-8 gap-y-14 items-stretch pt-2 pb-6">
+        <div className="hidden lg:grid lg:grid-cols-3 gap-x-8 gap-y-8 xl:gap-y-10 items-stretch pt-2 pb-4">
           {SERVICES.map((service, index) => {
             const posInRow = index % 3;
             const tiltClass =
@@ -101,7 +101,7 @@ export const TailoredSoftware: React.FC = () => {
               <a
                 key={service.number}
                 href="#contact"
-                className={`group relative bg-[#055144] hover:bg-[#065E4F] text-white rounded-[28px] px-8 py-9 min-h-[330px] flex flex-col items-center justify-between text-center border border-white/10 shadow-[0_24px_48px_-14px_rgba(5,81,68,0.28)] hover:shadow-[0_32px_60px_-14px_rgba(5,81,68,0.38)] transition-all duration-300 ease-out hover:rotate-0 hover:-translate-y-2 ${tiltClass}`}
+                className={`group relative bg-[#055144] hover:bg-[#065E4F] text-white rounded-[28px] px-7 py-7 xl:px-8 xl:py-8 min-h-[255px] xl:min-h-[290px] flex flex-col items-center justify-between text-center border border-white/10 shadow-[0_24px_48px_-14px_rgba(5,81,68,0.28)] hover:shadow-[0_32px_60px_-14px_rgba(5,81,68,0.38)] transition-all duration-300 ease-out hover:rotate-0 hover:-translate-y-2 ${tiltClass}`}
               >
                 {/* Top Minimal Label */}
                 <div className="flex items-center justify-center gap-2 text-[10px] font-mono tracking-[0.18em] text-emerald-200/75 uppercase">

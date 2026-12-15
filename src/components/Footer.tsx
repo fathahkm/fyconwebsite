@@ -3,7 +3,7 @@
 import React from "react";
 import Image from "next/image";
 import Link from "next/link";
-import { ArrowUpRight, MessageCircle, Mail, Phone } from "lucide-react";
+import { ArrowUpRight, MessageCircle, Mail, Phone, Instagram } from "lucide-react";
 
 export const Footer: React.FC = () => {
   return (
@@ -72,6 +72,15 @@ export const Footer: React.FC = () => {
                 aria-label="Call Fycon"
               >
                 <Phone className="w-4 h-4" />
+              </a>
+              <a
+                href="https://www.instagram.com/fycon.in/"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="w-9 h-9 rounded-full bg-white/10 hover:bg-white/20 text-slate-200 hover:text-white flex items-center justify-center transition-colors border border-white/10"
+                aria-label="Instagram (@fycon.in)"
+              >
+                <Instagram className="w-4 h-4" />
               </a>
             </div>
           </div>
@@ -177,7 +186,7 @@ export const Footer: React.FC = () => {
                 rel="noopener noreferrer"
                 className="flex items-center justify-between w-full bg-white/10 hover:bg-white/15 border border-white/10 rounded-xl px-4 py-2.5 text-xs font-medium text-white transition-colors group"
               >
-                <span>WhatsApp: +91 73061 64334</span>
+                <span>Chat on WhatsApp</span>
                 <ArrowUpRight className="w-3.5 h-3.5 text-emerald-300 transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
               </a>
 
